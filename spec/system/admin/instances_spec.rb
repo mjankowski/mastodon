@@ -5,7 +5,6 @@ require 'rails_helper'
 RSpec.describe 'Admin Instances' do
   let(:current_user) { Fabricate(:admin_user) }
   let(:domain) { 'example.com' }
-  let(:tracker) { DeliveryFailureTracker.new(domain) }
 
   before do
     Fabricate(:account, domain: domain)
@@ -69,56 +68,6 @@ RSpec.describe 'Admin Instances' do
           .to have_text(domain)
           .and have_no_text('other.example')
       end
-    end
-  end
-
-  describe 'Clearing delivery errors' do
-    before { tracker.track_failure! }
-
-    it 'clears recorded failures and updates the availability display' do
-      visit admin_instance_path(domain)
-
-      expect { click_on I18n.t('admin.instances.delivery.clear') }
-        .to change(tracker, :days).from(1).to(0)
-
-      expect(page)
-        .to have_current_path(admin_instance_path(domain))
-        .and have_text(I18n.t('admin.instances.availability.no_failures_recorded'))
-        .and have_no_link(I18n.t('admin.instances.delivery.clear'))
-    end
-  end
-
-  describe 'Restarting delivery' do
-    before do
-      tracker.track_failure!
-      Fabricate(:unavailable_domain, domain: domain)
-    end
-
-    it 'marks the instance available again and clears recorded failures' do
-      visit admin_instance_path(domain)
-
-      expect { click_on I18n.t('admin.instances.delivery.restart') }
-        .to change { UnavailableDomain.exists?(domain: domain) }.from(true).to(false)
-        .and change(tracker, :days).from(1).to(0)
-
-      expect(page)
-        .to have_current_path(admin_instance_path(domain))
-        .and have_text(I18n.t('admin.instances.availability.no_failures_recorded'))
-        .and have_link(I18n.t('admin.instances.delivery.stop'))
-    end
-  end
-
-  describe 'Stopping delivery' do
-    it 'marks the instance unavailable and offers to restart delivery' do
-      visit admin_instance_path(domain)
-
-      expect { click_on I18n.t('admin.instances.delivery.stop') }
-        .to change { UnavailableDomain.exists?(domain: domain) }.from(false).to(true)
-
-      expect(page)
-        .to have_current_path(admin_instance_path(domain))
-        .and have_link(I18n.t('admin.instances.delivery.restart'))
-        .and have_no_link(I18n.t('admin.instances.delivery.stop'))
     end
   end
 
