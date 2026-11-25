@@ -15,7 +15,7 @@
   .muted-hint.center-text
     = t 'admin.announcements.empty'
 - else
-  .announcements-list
+  %ul.admin-list{ role: 'list' }
     = render partial: 'announcement', collection: @announcements
 
 = paginate @announcements

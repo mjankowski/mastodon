@@ -12,7 +12,7 @@
   .muted-hint.center-text
     = t 'admin.webhooks.empty'
 - else
-  .applications-list
+  %ul.admin-list{ role: 'list' }
     = render partial: 'webhook', collection: @webhooks
 
   = paginate @webhooks

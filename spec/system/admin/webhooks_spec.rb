@@ -14,7 +14,7 @@ RSpec.describe 'Admin Webhooks' do
 
         expect(page)
           .to have_text(I18n.t('admin.webhooks.title'))
-          .and have_text(webhook.url)
+          .and have_css('ul.admin-list > li.admin-list__item', text: webhook.url)
 
         click_on(webhook.url)
         expect(page)

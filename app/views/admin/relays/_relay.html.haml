@@ -1,20 +1,10 @@
-.applications-list__item
-  %strong.announcements-list__item__title
-    = relay.display_name
-    %span.information-badge{ class: relay_badge_class(relay) }
-      - if relay.accepted?
-        = material_symbol('check')
-        = t 'admin.relays.enabled'
-      - elsif relay.pending?
-        = material_symbol('hourglass')
-        = t 'admin.relays.pending'
-      - else
-        = material_symbol('close')
-        = t 'admin.relays.disabled'
-  .announcements-list__item__action-bar
-    .announcements-list__item__meta
-      %samp= relay.uri
-      ·
+%li.admin-list__item
+  .admin-list__content
+    .admin-list__title
+      = relay.uri
+
+    .muted-hint
+      = relay.display_name
       - if relay.bidirectional?
         = t 'admin.relays.bidirectional'
       - else
@@ -24,10 +14,20 @@
         = t 'admin.relays.opt_in'
       - else
         = t 'admin.relays.opt_out'
-    .announcements-list__item__actions
+  .admin-list__badges
+    %span.information-badge{ class: relay_badge_class(relay) }
       - if relay.accepted?
-        = table_link_to 'power_off', t('admin.relays.disable'), disable_admin_relay_path(relay), method: :post, data: { confirm: t('admin.accounts.are_you_sure') }
-      - elsif !relay.pending?
-        = table_link_to 'power_off', t('admin.relays.enable'), enable_admin_relay_path(relay), method: :post, data: { confirm: t('admin.accounts.are_you_sure') }
+        = t 'admin.relays.enabled'
+      - elsif relay.pending?
+        = t 'admin.relays.pending'
+      - else
+        = t 'admin.relays.disabled'
 
-      = table_link_to 'close', t('admin.relays.delete'), admin_relay_path(relay), method: :delete, data: { confirm: t('admin.accounts.are_you_sure') }
+  .admin-list__actions
+    .admin-list__buttons
+      - if relay.accepted?
+        = link_to t('admin.relays.disable'), disable_admin_relay_path(relay), class: 'button button-secondary', method: :post, data: { confirm: t('admin.accounts.are_you_sure') }
+      - elsif !relay.pending?
+        = link_to t('admin.relays.enable'), enable_admin_relay_path(relay), class: 'button button-secondary', method: :post, data: { confirm: t('admin.accounts.are_you_sure') }
+
+      = link_to t('admin.relays.delete'), admin_relay_path(relay), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') }

@@ -1,13 +1,21 @@
-.announcements-list__item
-  .rule-content
-    = link_to edit_admin_rule_path(rule), class: 'announcements-list__item__title' do
-      %span.rule-counter #{rule_counter + 1}.
-      = rule.text
+%li.admin-list__item
+  .admin-list__content
+    .admin-list__title
+      = link_to edit_admin_rule_path(rule) do
+        %span.admin-list__counter #{rule_counter + 1}.
+        = rule.text
 
-    .announcements-list__item__meta
+    .muted-hint
       = rule.hint
 
-  .rule-actions
-    = table_link_to 'arrow_upward', t('admin.rules.move_up'), move_up_admin_rule_path(rule), method: :post if can?(:update, rule) && !rule_iteration.first?
-    = table_link_to 'delete', t('admin.rules.delete'), admin_rule_path(rule), method: :delete, data: { confirm: t('admin.accounts.are_you_sure') } if can?(:destroy, rule)
-    = table_link_to 'arrow_downward', t('admin.rules.move_down'), move_down_admin_rule_path(rule), method: :post if can?(:update, rule) && !rule_iteration.last?
+  .admin-list__reorder
+    .admin-list__buttons
+      - if can?(:update, rule) && !rule_iteration.first?
+        = link_to move_up_admin_rule_path(rule), class: 'button button-secondary', method: :post, title: t('admin.rules.move_up'), 'aria-label': t('admin.rules.move_up') do
+          = material_symbol 'arrow_upward'
+      - if can?(:update, rule) && !rule_iteration.last?
+        = link_to move_down_admin_rule_path(rule), class: 'button button-secondary', method: :post, title: t('admin.rules.move_down'), 'aria-label': t('admin.rules.move_down') do
+          = material_symbol 'arrow_downward'
+
+  .admin-list__actions
+    = link_to t('admin.rules.delete'), admin_rule_path(rule), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') } if can?(:destroy, rule)

@@ -9,5 +9,5 @@
 - unless @relays.empty?
   %hr.spacer
 
-  .applications-list
+  %ul.admin-list{ role: 'list' }
     = render @relays
