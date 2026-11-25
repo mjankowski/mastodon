@@ -14,7 +14,7 @@ RSpec.describe 'Admin Relays' do
 
         expect(page)
           .to have_text(I18n.t('admin.relays.title'))
-          .and have_text(relay.uri)
+          .and have_css('ul.admin-list > li.admin-list__item', text: relay.uri)
       end
     end
 

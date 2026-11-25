@@ -8,10 +8,10 @@
 
 %hr.spacer/
 
-.announcements-list
+%ul.admin-list{ role: 'list' }
   = render partial: 'role', collection: @roles.select(&:everyone?)
 
 %hr.spacer/
 
-.announcements-list
+%ul.admin-list{ role: 'list' }
   = render partial: 'role', collection: @roles.reject(&:everyone?)

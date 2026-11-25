@@ -11,6 +11,8 @@ RSpec.describe 'Admin::Announcements' do
       sign_in admin_user
       visit admin_announcements_path
 
+      expect(page).to have_css("ul.admin-list > li#{css_id(announcement)}")
+
       within css_id(announcement) do
         expect(page)
           .to have_text(announcement.text)

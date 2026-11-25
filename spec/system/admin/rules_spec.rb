@@ -14,7 +14,7 @@ RSpec.describe 'Admin Rules' do
 
         expect(page)
           .to have_text(I18n.t('admin.rules.title'))
-          .and have_text(rule.text)
+          .and have_css('ol.admin-list > li.admin-list__item', text: rule.text)
 
         click_on(rule.text)
         expect(page)

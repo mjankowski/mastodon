@@ -401,10 +401,12 @@ en:
         title: Preview announcement notification
       publish: Publish
       published_msg: Announcement successfully published!
+      scheduled: Scheduled
       scheduled_for: Scheduled for %{time}
       scheduled_msg: Announcement scheduled for publication!
       title: Announcements
       unpublish: Unpublish
+      unpublished: Unpublished
       unpublished_msg: Announcement successfully unpublished!
       updated_msg: Announcement successfully updated!
     collections:
@@ -912,7 +914,7 @@ en:
       enabled: Enabled
       opt_in: Opt-in
       opt_out: Opt-out
-      pending: Waiting for relay's approval
+      pending: Waiting for approval
       save_and_enable: Save and enable
       setup: Setup a relay connection
       signatures_not_enabled: Relays may not work correctly while secure mode or limited federation mode is enabled
@@ -1547,7 +1549,7 @@ en:
       description_html: A <strong>webhook</strong> enables Mastodon to push <strong>real-time notifications</strong> about chosen events to your own application, so your application can <strong>automatically trigger reactions</strong>.
       disable: Disable
       disabled: Disabled
-      edit: Edit endpoint
+      edit: Edit
       empty: You don't have any webhook endpoints configured yet.
       enable: Enable
       enabled: Active
