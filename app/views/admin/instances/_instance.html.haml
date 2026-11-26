@@ -1,19 +1,32 @@
-.directory__tag
-  = link_to admin_instance_path(instance) do
-    %h4
-      = material_symbol 'warning', title: t('admin.instances.availability.warning') if instance.failing?
-      = instance.domain
+%li.admin-list__item
+  .admin-list__content
+    .admin-list__title
+      = link_to instance.domain, admin_instance_path(instance)
 
-      %small
-        - if instance.domain_block
-          = policy_list(instance.domain_block)
-          - if instance.domain_block.public_comment.present?
-            %span.comment.public-comment #{t('admin.domain_blocks.public_comment')}: #{instance.domain_block.public_comment}
-          - if instance.domain_block.private_comment.present?
-            %span.comment.private-comment #{t('admin.domain_blocks.private_comment')}: #{instance.domain_block.private_comment}
-        - elsif instance.domain_allow
-          = t('admin.accounts.whitelisted')
-        - else
-          = t('admin.accounts.no_limits_imposed')
+    .muted-hint
+      - if instance.domain_block
+        = policy_list(instance.domain_block)
+      - elsif instance.domain_allow
+        = t('admin.accounts.whitelisted')
+      - else
+        = t('admin.accounts.no_limits_imposed')
 
-    .trends__item__current{ title: t('admin.instances.known_accounts', count: instance.accounts_count) }= friendly_number_to_human instance.accounts_count
+    - if instance.domain_block
+      - if instance.domain_block.public_comment.present?
+        .muted-hint
+          #{t('admin.domain_blocks.public_comment')}: #{instance.domain_block.public_comment}
+      - if instance.domain_block.private_comment.present?
+        .muted-hint
+          #{t('admin.domain_blocks.private_comment')}: #{instance.domain_block.private_comment}
+
+    .muted-hint
+      = t('admin.instances.known_accounts', count: instance.accounts_count)
+
+  .admin-list__badges
+    - if instance.unavailable?
+      %span.information-badge.reject{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.unavailable')
+    - elsif instance.failing?
+      %span.information-badge.limit{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.failing')
+
+  .admin-list__actions
+    = link_to t('generic.view'), admin_instance_path(instance), class: 'button button-secondary'
