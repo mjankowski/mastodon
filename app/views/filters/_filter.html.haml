@@ -6,25 +6,26 @@
     - unless filter.keywords.empty?
       .muted-hint
         %strong= t('filters.index.keywords', count: filter.keywords.size)
-        ·
-        = filter_keywords(filter)
+      .muted-hint= filter_keywords(filter)
 
+    .muted-hint
+      %strong= t('filters.index.contexts', contexts: '')
+    .muted-hint
+      = filter.context.map { |context| I18n.t("filters.contexts.#{context}") }.to_sentence
+
+    - if filter.expires?
+      .muted-hint{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
+        - if filter.expired?
+          %span.negative-hint= t('invites.expired')
+        - else
+          = t('filters.index.expires_in', distance: distance_of_time_in_words_to_now(filter.expires_at))
+
+  .admin-list__metadata
     - unless filter.statuses.empty?
       .muted-hint
         %strong= t('filters.index.statuses', count: filter.statuses.size)
-        ·
+      .muted-hint
         = t('filters.index.statuses_long', count: filter.statuses.size)
-
-    .muted-hint
-      = t('filters.index.contexts', contexts: filter.context.map { |context| I18n.t("filters.contexts.#{context}") }.join(', '))
-
-  .admin-list__badges
-    - if filter.expires?
-      - if filter.expired?
-        %span.information-badge.reject{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }= t('invites.expired')
-      - else
-        %span.information-badge{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
-          = t('filters.index.expires_in', distance: distance_of_time_in_words_to_now(filter.expires_at))
 
   .admin-list__actions
     .admin-list__buttons

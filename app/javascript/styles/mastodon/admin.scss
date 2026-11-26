@@ -1227,6 +1227,7 @@ a.name-tag,
 
   &__content,
   &__permissions,
+  &__metadata,
   &__badges,
   &__actions,
   &__reorder {
@@ -1272,6 +1273,10 @@ a.name-tag,
     a {
       color: var(--color-text-primary);
     }
+  }
+
+  &__metadata {
+    grid-area: status;
   }
 
   &__badges {
@@ -1321,7 +1326,8 @@ a.name-tag,
       padding-bottom: 8px;
     }
 
-    &__badges {
+    &__badges,
+    &__metadata {
       padding-top: 0;
     }
   }
