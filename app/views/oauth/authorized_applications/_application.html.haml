@@ -1,0 +1,38 @@
+%li.admin-list__item{ id: dom_id(application) }
+  .admin-list__content
+    .admin-list__title
+      - if application.website.present?
+        = link_to application.name, application.website, target: '_blank', rel: 'noopener'
+      - else
+        = application.name
+
+    .muted-hint
+      = t('doorkeeper.authorized_applications.index.authorized_at', date: l(application.created_at.to_date))
+
+    .muted-hint
+      - if last_used_at_by_app[application.id]
+        = t('doorkeeper.authorized_applications.index.last_used_at', date: l(last_used_at_by_app[application.id].to_date))
+      - else
+        = t('doorkeeper.authorized_applications.index.never_used')
+
+  .admin-list__permissions
+    %ul.permissions-list{ role: 'list' }
+      - grouped_scopes(application.scopes).each do |scope|
+        %li.permissions-list__item
+          .permissions-list__item__icon
+            = material_symbol('check')
+          .permissions-list__item__text
+            .permissions-list__item__text__title
+              = t(scope.key, scope: [:doorkeeper, :grouped_scopes, :title])
+            .permissions-list__item__text__type
+              = t(scope.access, scope: [:doorkeeper, :grouped_scopes, :access])
+
+  .admin-list__actions
+    - if application.superapp?
+      %span.information-badge.superapp= t('doorkeeper.authorized_applications.index.superapp')
+    - elsif !current_account.unavailable?
+      = link_to t('doorkeeper.authorized_applications.buttons.revoke'),
+                oauth_authorized_application_path(application),
+                class: 'button button-secondary button--destructive',
+                method: :delete,
+                data: { confirm: t('doorkeeper.authorized_applications.confirmations.revoke') }

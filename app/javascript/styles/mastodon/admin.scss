@@ -1226,6 +1226,7 @@ a.name-tag,
   }
 
   &__content,
+  &__permissions,
   &__badges,
   &__actions,
   &__reorder {
@@ -1322,6 +1323,32 @@ a.name-tag,
 
     &__badges {
       padding-top: 0;
+    }
+  }
+
+  &--with-permissions {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, max-content);
+
+    .admin-list__item {
+      grid-template-areas: 'info permissions controls';
+    }
+
+    .admin-list__permissions {
+      grid-area: permissions;
+
+      .permissions-list__item {
+        padding-inline-start: 0;
+      }
+    }
+
+    @media screen and (max-width: $admin-list-breakpoint) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+
+      .admin-list__item {
+        grid-template-areas:
+          'info controls'
+          'permissions controls';
+      }
     }
   }
 
