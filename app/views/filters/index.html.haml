@@ -7,5 +7,5 @@
 - if @filters.empty?
   .muted-hint.center-text= t 'filters.index.empty'
 - else
-  .applications-list
+  %ul.admin-list{ role: 'list' }
     = render partial: 'filter', collection: @filters

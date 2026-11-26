@@ -1927,7 +1927,7 @@ en:
       keywords: Keywords
       statuses: Individual posts
       statuses_hint_html: This filter applies to select individual posts regardless of whether they match the keywords below. <a href="%{path}">Review or remove posts from the filter</a>.
-      title: Edit filter
+      title: Edit
     errors:
       deprecated_api_multiple_keywords: These parameters cannot be changed from this application because they apply to more than one filter keyword. Use a more recent application or the web interface.
       invalid_context: None or invalid context supplied
