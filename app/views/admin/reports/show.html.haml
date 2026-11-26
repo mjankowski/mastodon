@@ -95,7 +95,7 @@
 
   %h3= t 'admin.reports.action_log'
 
-  .report-notes
+  %ul.admin-list.admin-list--without-actions{ role: 'list' }
     = render @action_logs
 
 %hr.spacer/
