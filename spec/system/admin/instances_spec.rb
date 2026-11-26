@@ -33,14 +33,14 @@ RSpec.describe 'Admin Instances' do
 
       expect(page)
         .to have_title(I18n.t('admin.instances.title'))
-        .and have_css('.directory__tag', count: 1)
+        .and have_css('ul.admin-list > li.admin-list__item', count: 1)
         .and have_link(href: admin_instance_path(domain))
         .and have_no_link(href: admin_instance_path('less.popular'))
 
       click_on I18n.t('pagination.next')
 
       expect(page)
-        .to have_css('.directory__tag', count: 1)
+        .to have_css('ul.admin-list > li.admin-list__item', count: 1)
         .and have_link(href: admin_instance_path('less.popular'))
         .and have_no_link(href: admin_instance_path(domain))
     end
@@ -63,8 +63,8 @@ RSpec.describe 'Admin Instances' do
       visit admin_instance_path(domain)
 
       expect(page)
-        .to have_css('.log-entry', count: 1)
-      within('.log-entry') do
+        .to have_css('.admin-list--without-actions > .admin-list__item', count: 1)
+      within('.admin-list--without-actions > .admin-list__item') do
         expect(page)
           .to have_text(domain)
           .and have_no_text('other.example')

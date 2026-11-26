@@ -17,7 +17,7 @@ RSpec.describe 'Admin Action Logs' do
 
       expect(page)
         .to have_title(I18n.t('admin.action_logs.title'))
-        .and have_css('.log-entry')
+        .and have_css('ul.admin-list > li.admin-list__item')
     end
   end
 
