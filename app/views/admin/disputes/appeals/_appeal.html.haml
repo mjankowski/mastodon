@@ -1,11 +1,12 @@
-= link_to admin_disputes_strike_path(appeal.strike), class: ['log-entry', appeal.approved? && 'log-entry--inactive'] do
-  .log-entry__header.admin-row-with-status
-    .log-entry__avatar
-      = image_tag appeal.account.avatar.url(:original), alt: '', width: 40, height: 40, class: 'avatar'
-    .log-entry__content.admin-row-with-status__content
-      .log-entry__title
-        = strike_action_label(appeal)
-      .log-entry__timestamp
+%li.admin-list__item
+  .admin-list__content.admin-list__content--with-avatar
+    = image_tag appeal.account.avatar.url(:original), alt: '', width: 40, height: 40, class: 'admin-list__avatar'
+
+    .admin-list__details
+      .admin-list__title
+        = link_to strike_action_label(appeal), admin_disputes_strike_path(appeal.strike)
+
+      .muted-hint
         %time.formatted{ datetime: appeal.strike.created_at.iso8601 }
           = l(appeal.strike.created_at)
 
@@ -13,9 +14,13 @@
           ·
           = t('admin.reports.title', id: appeal.strike.report_id)
 
+  .admin-list__badges
     - if appeal.approved?
       %span.information-badge.accept= t('admin.strikes.appeal_approved')
     - elsif appeal.rejected?
       %span.information-badge.reject= t('admin.strikes.appeal_rejected')
     - else
       %span.information-badge.limit= t('admin.strikes.appeal_pending')
+
+  .admin-list__actions
+    = link_to t('admin.disputes.appeals.view'), admin_disputes_strike_path(appeal.strike), class: 'button button-secondary'

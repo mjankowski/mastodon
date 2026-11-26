@@ -1230,6 +1230,27 @@ a.name-tag,
 
   &__content {
     grid-area: info;
+
+    &--with-avatar {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+
+  &__avatar {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--avatar-border-radius);
+
+    @media screen and (max-width: $no-columns-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__details {
+    min-width: 0;
   }
 
   &__title {
