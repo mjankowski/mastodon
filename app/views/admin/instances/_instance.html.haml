@@ -14,10 +14,10 @@
     - if instance.domain_block
       - if instance.domain_block.public_comment.present?
         .muted-hint
-          #{t('admin.domain_blocks.public_comment')}: #{instance.domain_block.public_comment}
+          #{t('admin.domain_blocks.public_comment')}: #{instance.domain_block.public_comment.truncate(42)}
       - if instance.domain_block.private_comment.present?
         .muted-hint
-          #{t('admin.domain_blocks.private_comment')}: #{instance.domain_block.private_comment}
+          #{t('admin.domain_blocks.private_comment')}: #{instance.domain_block.private_comment.truncate(42)}
 
     .muted-hint
       = t('admin.instances.known_accounts', count: instance.accounts_count)
