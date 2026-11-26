@@ -1,11 +1,9 @@
-.batch-table__row{ class: [!tag.requires_review? && !tag.usable? && 'batch-table__row--muted'] }
-  .batch-table__row__content.batch-table__row__content--padded.pending-account.admin-row-with-status
-    .pending-account__header.admin-row-with-status__content
-      %strong
-        = link_to tag.formatted_name, admin_tag_path(tag.id)
+%li.admin-list__item{ class: !tag.requires_review? && !tag.usable? && 'admin-list__item--muted' }
+  .admin-list__content
+    .admin-list__title
+      = link_to tag.formatted_name, admin_tag_path(tag.id)
 
-      %br/
-
+    .muted-hint
       - if tag.usable?
         = t('admin.tags.moderation.usable')
       - else
@@ -17,9 +15,13 @@
       - else
         = t('admin.tags.moderation.not_trendable')
 
+  .admin-list__badges
     - if tag.requested_review?
-      %span.information-badge.reject
-        = t('admin.tags.moderation.review_requested')
+      %span.information-badge.reject= t('admin.tags.moderation.review_requested')
     - elsif tag.requires_review?
-      %span.information-badge.limit
-        = t('admin.tags.moderation.pending_review')
+      %span.information-badge.limit= t('admin.tags.moderation.pending_review')
+    - else
+      %span.information-badge.accept= t('admin.tags.moderation.reviewed')
+
+  .admin-list__actions
+    = link_to t('generic.view'), admin_tag_path(tag.id), class: 'button button-secondary' if can?(:show, tag)

@@ -1214,6 +1214,15 @@ a.name-tag,
     grid-column: 1 / -1;
     align-items: center;
     border-top: 1px solid var(--color-border-primary);
+
+    &--muted {
+      .admin-list__title {
+        &,
+        a {
+          color: var(--color-text-tertiary);
+        }
+      }
+    }
   }
 
   &__content,
