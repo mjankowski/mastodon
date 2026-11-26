@@ -16,9 +16,10 @@
         ·
         %abbr{ title: role.permissions_as_keys.map { |privilege| I18n.t("admin.roles.privileges.#{privilege}") }.join(', ') }= t('admin.roles.permissions_count', count: role.permissions_as_keys.size)
 
-  .admin-list__badges
-    - if role.require_2fa?
-      %span.information-badge= t('admin.roles.requires_2fa')
+  - unless role.everyone?
+    .admin-list__badges
+      - if role.require_2fa?
+        %span.information-badge= t('admin.roles.requires_2fa')
 
   .admin-list__actions
     = link_to t('admin.accounts.edit'), edit_admin_role_path(role), class: 'button button-secondary' if can?(:update, role)

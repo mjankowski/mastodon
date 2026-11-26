@@ -1325,6 +1325,14 @@ a.name-tag,
     }
   }
 
+  &--without-badges {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+
+    .admin-list__item {
+      grid-template-areas: 'info controls';
+    }
+  }
+
   &--without-actions {
     grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
 
