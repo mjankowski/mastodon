@@ -494,7 +494,6 @@ en:
       appeals:
         empty: No appeals found.
         title: Appeals
-        view: View appeal
     domain_allows:
       add_new: Allow federation with domain
       created_msg: Domain has been successfully allowed for federation
@@ -1983,6 +1982,7 @@ en:
     validation_errors:
       one: Something isn't quite right yet! Please review the error below
       other: Something isn't quite right yet! Please review %{count} errors below
+    view: View
   imports:
     errors:
       empty: Empty CSV file
