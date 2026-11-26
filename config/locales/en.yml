@@ -494,6 +494,7 @@ en:
       appeals:
         empty: No appeals found.
         title: Appeals
+        view: View appeal
     domain_allows:
       add_new: Allow federation with domain
       created_msg: Domain has been successfully allowed for federation

@@ -13,7 +13,7 @@
   .muted-hint.center-text
     = t 'admin.disputes.appeals.empty'
 - else
-  .announcements-list
+  %ul.admin-list{ role: 'list' }
     = render partial: 'appeal', collection: @appeals
 
 = paginate @appeals
