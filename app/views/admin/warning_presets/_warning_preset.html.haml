@@ -1,14 +1,17 @@
-.announcements-list__item
-  = link_to edit_admin_warning_preset_path(warning_preset), class: 'announcements-list__item__title' do
-    = warning_preset.title.presence || truncate(warning_preset.text)
+%li.admin-list__item
+  .admin-list__content
+    .admin-list__title
+      = link_to warning_preset.title.presence || truncate(warning_preset.text), edit_admin_warning_preset_path(warning_preset)
+
+    .muted-hint
+      = truncate(warning_preset.text, length: 64)
+
+  .admin-list__badges
     - if warning_preset.action_category?
       %span.information-badge= t("admin.warning_presets.dropdown.#{warning_preset.action_category}")
     - else
       %span.information-badge= t('admin.warning_presets.dropdown.all_actions')
 
-  .announcements-list__item__action-bar
-    .announcements-list__item__meta
-      = truncate(warning_preset.text)
-
-    .announcements-list__item__actions
-      = table_link_to 'delete', t('admin.warning_presets.delete'), admin_warning_preset_path(warning_preset), method: :delete, data: { confirm: t('admin.accounts.are_you_sure') } if can?(:destroy, warning_preset)
+  .admin-list__actions
+    - if can?(:destroy, warning_preset)
+      = link_to t('admin.warning_presets.delete'), admin_warning_preset_path(warning_preset), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') }
