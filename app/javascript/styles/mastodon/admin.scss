@@ -1227,7 +1227,6 @@ a.name-tag,
 
   &__content,
   &__permissions,
-  &__metadata,
   &__badges,
   &__actions,
   &__reorder {
@@ -1289,10 +1288,6 @@ a.name-tag,
     }
   }
 
-  &__metadata {
-    grid-area: status;
-  }
-
   &__badges {
     grid-area: status;
     display: flex;
@@ -1340,8 +1335,7 @@ a.name-tag,
       padding-bottom: 8px;
     }
 
-    &__badges,
-    &__metadata {
+    &__badges {
       padding-top: 0;
     }
   }
