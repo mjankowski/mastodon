@@ -10,28 +10,23 @@
       .admin-list__supporting-text
         = t('doorkeeper.authorized_applications.index.authorized_at', date: l(application.created_at.to_date))
 
-      .admin-list__supporting-text
-        - if last_used_at_by_app[application.id]
+      - if last_used_at_by_app[application.id]
+        .admin-list__supporting-text
           = t('doorkeeper.authorized_applications.index.last_used_at', date: l(last_used_at_by_app[application.id].to_date))
-        - else
-          = t('doorkeeper.authorized_applications.index.never_used')
 
-  .admin-list__permissions
-    %ul.permissions-list{ role: 'list' }
-      - grouped_scopes(application.scopes).each do |scope|
-        %li.permissions-list__item
-          .permissions-list__item__icon
-            = material_symbol('check')
-          .permissions-list__item__text
-            .permissions-list__item__text__title
-              = t(scope.key, scope: [:doorkeeper, :grouped_scopes, :title])
-            .permissions-list__item__text__type
-              = t(scope.access, scope: [:doorkeeper, :grouped_scopes, :access])
+      %dl
+        - grouped_scopes(application.scopes).each do |scope|
+          %dt= t(scope.key, scope: [:doorkeeper, :grouped_scopes, :title])
+          %dd= t(scope.access, scope: [:doorkeeper, :grouped_scopes, :access])
 
-  .admin-list__actions
+  .admin-list__badges
     - if application.superapp?
       %span.information-badge.superapp= t('doorkeeper.authorized_applications.index.superapp')
-    - elsif !current_account.unavailable?
+    - elsif !last_used_at_by_app[application.id]
+      %span.information-badge= t('doorkeeper.authorized_applications.index.never_used')
+
+  .admin-list__actions
+    - if !application.superapp? && !current_account.unavailable?
       = link_to t('doorkeeper.authorized_applications.buttons.revoke'),
                 oauth_authorized_application_path(application),
                 class: 'button button-secondary button--destructive',
