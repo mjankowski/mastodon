@@ -8,14 +8,14 @@ RSpec.describe 'Admin::Roles' do
 
     before { sign_in Fabricate(:user, role: user_role) }
 
-    it 'lists roles with their metadata and 2FA badge' do
+    it 'lists roles with their metadata and 2FA requirement' do
       role = Fabricate(:user_role, name: 'Moderation team', require_2fa: true)
 
       visit admin_roles_path
 
       within('ul.admin-list > li.admin-list__item', text: role.name) do
         expect(page).to have_link(I18n.t('admin.roles.assigned_users', count: 0), href: admin_accounts_path(role_ids: role.id))
-        expect(page).to have_css('.admin-list__badges .information-badge', text: I18n.t('admin.roles.requires_2fa'))
+        expect(page).to have_css('.admin-list__content', text: I18n.t('admin.roles.requires_2fa'))
         expect(page).to have_link(I18n.t('admin.accounts.edit'), href: edit_admin_role_path(role))
       end
     end

@@ -18,7 +18,7 @@
       %span.information-badge= t('admin.announcements.unpublished')
 
   .admin-list__actions
-    .admin-list__buttons
+    .admin-list__action-group
       - if can?(:update, announcement)
         - if announcement.published?
           = link_to t('admin.announcements.unpublish'), unpublish_admin_announcement_path(announcement), class: 'button button-secondary', method: :post, data: { confirm: t('admin.accounts.are_you_sure') }

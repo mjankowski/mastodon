@@ -11,6 +11,6 @@
         = tag.samp(scope, class: 'information-badge', title: t("doorkeeper.scopes.#{scope}"))
 
   .admin-list__actions
-    .admin-list__buttons
+    .admin-list__action-group
       = link_to t('generic.view'), settings_application_path(application), class: 'button button-secondary'
       = link_to t('doorkeeper.applications.index.delete'), settings_application_path(application), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('doorkeeper.applications.confirmations.destroy') }

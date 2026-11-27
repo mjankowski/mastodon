@@ -9,7 +9,7 @@
       = rule.hint
 
   .admin-list__reorder
-    .admin-list__buttons
+    .admin-list__action-group
       - if can?(:update, rule) && !rule_iteration.first?
         = link_to move_up_admin_rule_path(rule), class: 'button button-secondary', method: :post, title: t('admin.rules.move_up'), 'aria-label': t('admin.rules.move_up') do
           = material_symbol 'arrow_upward'

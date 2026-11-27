@@ -13,6 +13,6 @@
       %span.information-badge.reject= t('admin.webhooks.disabled')
 
   .admin-list__actions
-    .admin-list__buttons
+    .admin-list__action-group
       = link_to t('admin.webhooks.edit'), edit_admin_webhook_path(webhook), class: 'button button-secondary' if can?(:update, webhook)
       = link_to t('admin.webhooks.delete'), admin_webhook_path(webhook), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') } if can?(:destroy, webhook)
