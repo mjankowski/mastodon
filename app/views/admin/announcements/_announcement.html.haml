@@ -9,10 +9,6 @@
       - else
         = l(announcement.created_at)
 
-    - if can?(:distribute, announcement)
-      .muted-hint
-        = link_to t('admin.terms_of_service.notify_users'), admin_announcement_preview_path(announcement)
-
   .admin-list__badges
     - if announcement.published?
       %span.information-badge.accept= t('admin.announcements.live')
