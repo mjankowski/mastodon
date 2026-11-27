@@ -1296,6 +1296,10 @@ a.name-tag,
     font-weight: 700;
     margin-bottom: 4px;
 
+    &--truncated {
+      @include mixins.text-ellipsis;
+    }
+
     a {
       color: var(--color-text-primary);
     }

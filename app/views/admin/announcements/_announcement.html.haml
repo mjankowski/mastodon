@@ -1,7 +1,7 @@
 %li.admin-list__item{ id: dom_id(announcement) }
   .admin-list__content
-    .admin-list__title
-      = link_to truncate(announcement.text, length: 42), edit_admin_announcement_path(announcement)
+    .admin-list__title.admin-list__title--truncated
+      = link_to announcement.summary, edit_admin_announcement_path(announcement)
 
     .admin-list__body
       .admin-list__supporting-text
