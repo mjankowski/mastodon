@@ -6,7 +6,7 @@
       .admin-list__title
         = link_to strike_action_label(appeal), admin_disputes_strike_path(appeal.strike)
 
-      .muted-hint
+      .admin-list__supporting-text
         %time.formatted{ datetime: appeal.strike.created_at.iso8601 }
           = l(appeal.strike.created_at)
 

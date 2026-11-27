@@ -1271,6 +1271,14 @@ a.name-tag,
     }
   }
 
+  &__supporting-text {
+    color: var(--color-text-secondary);
+
+    a {
+      color: var(--color-text-brand);
+    }
+  }
+
   &__comment {
     &--truncated {
       @include mixins.text-ellipsis;

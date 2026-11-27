@@ -3,7 +3,7 @@
     .admin-list__title
       = link_to warning_preset.title.presence || truncate(warning_preset.text), edit_admin_warning_preset_path(warning_preset)
 
-    .muted-hint
+    .admin-list__supporting-text
       = truncate(warning_preset.text, length: 64)
 
   .admin-list__badges

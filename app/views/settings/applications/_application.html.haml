@@ -4,9 +4,9 @@
       = link_to application.name, settings_application_path(application)
 
     - if application.website.present?
-      .muted-hint= application.website
+      .admin-list__supporting-text= application.website
 
-    .muted-hint
+    .admin-list__supporting-text
       - application.scopes.to_s.split.each do |scope|
         = tag.samp(scope, class: 'information-badge', title: t("doorkeeper.scopes.#{scope}"))
 

@@ -6,10 +6,10 @@
       - else
         = application.name
 
-    .muted-hint
+    .admin-list__supporting-text
       = t('doorkeeper.authorized_applications.index.authorized_at', date: l(application.created_at.to_date))
 
-    .muted-hint
+    .admin-list__supporting-text
       - if last_used_at_by_app[application.id]
         = t('doorkeeper.authorized_applications.index.last_used_at', date: l(last_used_at_by_app[application.id].to_date))
       - else

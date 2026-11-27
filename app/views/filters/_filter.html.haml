@@ -5,25 +5,25 @@
 
     - unless filter.keywords.empty?
       .admin-list__section
-        .muted-hint
+        .admin-list__supporting-text
           %strong= t('filters.index.keywords', count: filter.keywords.size)
-        .muted-hint= filter_keywords(filter)
+        .admin-list__supporting-text= filter_keywords(filter)
 
     - unless filter.statuses.empty?
       .admin-list__section
-        .muted-hint
+        .admin-list__supporting-text
           %strong= t('filters.index.statuses', count: filter.statuses.size)
-        .muted-hint
+        .admin-list__supporting-text
           = t('filters.index.statuses_long', count: filter.statuses.size)
 
     .admin-list__section
-      .muted-hint
+      .admin-list__supporting-text
         %strong= t('filters.index.contexts', contexts: '')
-      .muted-hint
+      .admin-list__supporting-text
         = filter.context.map { |context| I18n.t("filters.contexts.#{context}") }.to_sentence
 
     - if filter.expires?
-      .admin-list__section.muted-hint{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
+      .admin-list__section.admin-list__supporting-text{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
         - if filter.expired?
           %span.negative-hint= t('invites.expired')
         - else

@@ -4,28 +4,28 @@
       = link_to instance.domain, admin_instance_path(instance)
 
     - if instance.unavailable?
-      .admin-list__section.muted-hint
+      .admin-list__section.admin-list__supporting-text
         %span.negative-hint{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.unavailable')
     - elsif instance.failing?
-      .admin-list__section.muted-hint
+      .admin-list__section.admin-list__supporting-text
         %span.warning-hint{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.failing')
 
     - if instance.domain_block
       - if instance.domain_block.policies.any?
-        .admin-list__section.muted-hint= policy_list(instance.domain_block)
+        .admin-list__section.admin-list__supporting-text= policy_list(instance.domain_block)
 
       - if instance.domain_block.public_comment.present?
         .admin-list__section
-          .muted-hint
+          .admin-list__supporting-text
             %strong= t('admin.domain_blocks.public_comment')
-          %p.muted-hint.admin-list__comment.admin-list__comment--truncated= instance.domain_block.public_comment
+          %p.admin-list__supporting-text.admin-list__comment.admin-list__comment--truncated= instance.domain_block.public_comment
       - if instance.domain_block.private_comment.present?
         .admin-list__section
-          .muted-hint
+          .admin-list__supporting-text
             %strong= t('admin.domain_blocks.private_comment')
-          %p.muted-hint.admin-list__comment.admin-list__comment--truncated= instance.domain_block.private_comment
+          %p.admin-list__supporting-text.admin-list__comment.admin-list__comment--truncated= instance.domain_block.private_comment
 
-    .admin-list__section.muted-hint
+    .admin-list__section.admin-list__supporting-text
       = t('admin.instances.known_accounts', count: instance.accounts_count)
 
   .admin-list__badges
