@@ -9,7 +9,7 @@
         = role_name
 
     - if role.everyone?
-      .muted-hint
+      .admin-list__group.muted-hint
         = t('admin.roles.everyone_full_description_html')
     - else
       .admin-list__group.muted-hint
@@ -17,10 +17,13 @@
       .admin-list__group.muted-hint
         = link_to t('admin.roles.assigned_users', count: role.users.count), admin_accounts_path(role_ids: role.id)
 
+    - if role.require_2fa?
+      .admin-list__group.muted-hint= t('admin.roles.requires_2fa')
+
   - unless role.everyone?
     .admin-list__badges
-      - if role.require_2fa?
-        %span.information-badge= t('admin.roles.requires_2fa')
+      - if role.highlighted?
+        %span.information-badge= t('admin.roles.highlighted')
 
   .admin-list__actions
     = link_to t('admin.accounts.edit'), edit_admin_role_path(role), class: 'button button-secondary' if can?(:update, role)

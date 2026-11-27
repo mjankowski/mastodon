@@ -1043,6 +1043,7 @@ en:
       edit: Edit '%{name}' role
       everyone: Default permissions
       everyone_full_description_html: This is the <strong>base role</strong> affecting <strong>all users</strong>, even those without an assigned role. All other roles inherit permissions from it.
+      highlighted: Publicly Visible
       permissions_count:
         one: "%{count} permission"
         other: "%{count} permissions"
