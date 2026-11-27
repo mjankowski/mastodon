@@ -4,10 +4,10 @@
       = relay.uri
 
     - if relay.display_name.present?
-      .admin-list__group.muted-hint
+      .admin-list__section.muted-hint
         = relay.display_name
 
-    .admin-list__group.muted-hint
+    .admin-list__section.muted-hint
       - if relay.bidirectional?
         = t 'admin.relays.bidirectional'
       - else
@@ -19,7 +19,7 @@
         = t 'admin.relays.opt_out'
 
     - if relay.pending?
-      .admin-list__group.muted-hint= t('admin.relays.pending')
+      .admin-list__section.muted-hint= t('admin.relays.pending')
 
   .admin-list__badges
     - unless relay.pending?
@@ -30,7 +30,7 @@
           = t 'admin.relays.disabled'
 
   .admin-list__actions
-    .admin-list__buttons
+    .admin-list__action-group
       - if relay.accepted?
         = link_to t('admin.relays.disable'), disable_admin_relay_path(relay), class: 'button button-secondary', method: :post, data: { confirm: t('admin.accounts.are_you_sure') }
       - elsif !relay.pending?

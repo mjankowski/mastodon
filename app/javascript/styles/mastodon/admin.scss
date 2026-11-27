@@ -1214,7 +1214,7 @@ a.name-tag,
   &__item {
     display: grid;
     grid-template-columns: subgrid;
-    grid-template-areas: 'info status controls';
+    grid-template-areas: 'content metadata actions';
     grid-column: 1 / -1;
     align-items: center;
     border-top: 1px solid var(--color-border-primary);
@@ -1243,7 +1243,7 @@ a.name-tag,
   }
 
   &__content {
-    grid-area: info;
+    grid-area: content;
 
     &--with-avatar {
       display: flex;
@@ -1267,7 +1267,7 @@ a.name-tag,
     min-width: 0;
   }
 
-  &__group {
+  &__section {
     padding-bottom: 8px;
 
     &:last-child {
@@ -1275,10 +1275,10 @@ a.name-tag,
     }
   }
 
-  &__description {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  &__comment {
+    &--truncated {
+      @include mixins.text-ellipsis;
+    }
   }
 
   &__title {
@@ -1293,7 +1293,7 @@ a.name-tag,
   }
 
   &__badges {
-    grid-area: status;
+    grid-area: metadata;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1316,10 +1316,10 @@ a.name-tag,
   }
 
   &__actions {
-    grid-area: controls;
+    grid-area: actions;
   }
 
-  &__buttons {
+  &__action-group {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -1331,8 +1331,8 @@ a.name-tag,
 
     &__item {
       grid-template-areas:
-        'info controls'
-        'status controls';
+        'content actions'
+        'metadata actions';
     }
 
     &__content {
@@ -1348,7 +1348,7 @@ a.name-tag,
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, max-content);
 
     .admin-list__item {
-      grid-template-areas: 'info permissions controls';
+      grid-template-areas: 'content permissions actions';
     }
 
     .admin-list__permissions {
@@ -1364,8 +1364,8 @@ a.name-tag,
 
       .admin-list__item {
         grid-template-areas:
-          'info controls'
-          'permissions controls';
+          'content actions'
+          'permissions actions';
       }
     }
   }
@@ -1374,7 +1374,7 @@ a.name-tag,
     grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
 
     .admin-list__item {
-      grid-template-areas: 'info controls';
+      grid-template-areas: 'content actions';
     }
   }
 
@@ -1382,7 +1382,7 @@ a.name-tag,
     grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
 
     .admin-list__item {
-      grid-template-areas: 'info status';
+      grid-template-areas: 'content metadata';
     }
 
     @media screen and (max-width: $admin-list-breakpoint) {
@@ -1390,24 +1390,24 @@ a.name-tag,
 
       .admin-list__item {
         grid-template-areas:
-          'info'
-          'status';
+          'content'
+          'metadata';
       }
     }
   }
 
-  &--rules {
+  &--reorderable {
     grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, max-content));
 
     .admin-list__item {
-      grid-template-areas: 'info reorder controls';
+      grid-template-areas: 'content reorder actions';
     }
 
     .admin-list__reorder {
       grid-area: reorder;
     }
 
-    .admin-list__buttons {
+    .admin-list__action-group {
       flex-direction: column;
       align-items: flex-end;
     }

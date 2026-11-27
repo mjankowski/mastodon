@@ -4,26 +4,26 @@
       = link_to filter.title, edit_filter_path(filter)
 
     - unless filter.keywords.empty?
-      .admin-list__group
+      .admin-list__section
         .muted-hint
           %strong= t('filters.index.keywords', count: filter.keywords.size)
         .muted-hint= filter_keywords(filter)
 
     - unless filter.statuses.empty?
-      .admin-list__group
+      .admin-list__section
         .muted-hint
           %strong= t('filters.index.statuses', count: filter.statuses.size)
         .muted-hint
           = t('filters.index.statuses_long', count: filter.statuses.size)
 
-    .admin-list__group
+    .admin-list__section
       .muted-hint
         %strong= t('filters.index.contexts', contexts: '')
       .muted-hint
         = filter.context.map { |context| I18n.t("filters.contexts.#{context}") }.to_sentence
 
     - if filter.expires?
-      .admin-list__group.muted-hint{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
+      .admin-list__section.muted-hint{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
         - if filter.expired?
           %span.negative-hint= t('invites.expired')
         - else
@@ -33,6 +33,6 @@
     %span.information-badge= t("simple_form.labels.filters.actions.#{filter.filter_action}")
 
   .admin-list__actions
-    .admin-list__buttons
+    .admin-list__action-group
       = link_to t('filters.edit.title'), edit_filter_path(filter), class: 'button button-secondary'
       = link_to t('filters.index.delete'), filter_path(filter), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') }

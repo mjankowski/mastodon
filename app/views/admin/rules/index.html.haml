@@ -11,5 +11,5 @@
   .muted-hint.center-text
     = t 'admin.rules.empty'
 - else
-  %ol.admin-list.admin-list--rules{ role: 'list' }
+  %ol.admin-list.admin-list--reorderable{ role: 'list' }
     = render partial: 'rule', collection: @rules
