@@ -10,7 +10,7 @@
   .muted-hint.center-text
     = t 'admin.action_logs.empty'
 - else
-  %ul.admin-list.admin-list--without-actions{ role: 'list' }
+  .report-notes
     = render partial: 'admin/action_logs/action_log', collection: @action_logs
 
 = paginate @action_logs
