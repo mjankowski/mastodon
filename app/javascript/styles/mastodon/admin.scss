@@ -1227,7 +1227,6 @@ a.name-tag,
   }
 
   &__content,
-  &__permissions,
   &__badges,
   &__actions {
     min-width: 0;
@@ -1245,6 +1244,25 @@ a.name-tag,
       display: flex;
       align-items: flex-start;
       gap: 12px;
+    }
+  }
+
+  &__body {
+    dl {
+      margin: 8px 0 0;
+    }
+
+    dt {
+      font-weight: 600;
+
+      &:not(:first-child) {
+        margin-top: 8px;
+      }
+    }
+
+    dd {
+      margin: 0;
+      color: var(--color-text-secondary);
     }
   }
 
@@ -1381,33 +1399,6 @@ a.name-tag,
 
     &__counter {
       display: none;
-    }
-  }
-
-  &--with-permissions {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, max-content);
-
-    .admin-list__item {
-      grid-template-areas: 'content permissions actions';
-    }
-
-    .admin-list__permissions {
-      grid-area: permissions;
-
-      .permissions-list__item {
-        padding-inline-start: 0;
-      }
-    }
-
-    @media screen and (max-width: $admin-list-breakpoint) {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-
-      .admin-list__item {
-        grid-template-areas:
-          'title title'
-          'content actions'
-          'permissions actions';
-      }
     }
   }
 
