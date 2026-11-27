@@ -148,6 +148,20 @@
     }
   }
 
+  &.button--compact {
+    align-self: center;
+    min-height: 28px;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--fs-13);
+    line-height: var(--lh-tighter);
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+    }
+  }
+
   &.button--block {
     width: 100%;
   }
