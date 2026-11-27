@@ -1429,13 +1429,21 @@ a.name-tag,
   }
 
   @media screen and (max-width: $admin-list-stacked-breakpoint) {
-    &__actions,
-    &__reorder {
-      text-align: start;
+    &__actions .button,
+    &__reorder .button {
+      min-height: 32px;
+      padding: var(--space-1) var(--space-3);
+      font-size: var(--fs-13);
+      line-height: var(--lh-tighter);
+
+      .icon {
+        width: 14px;
+        height: 14px;
+      }
     }
 
     &__action-group {
-      justify-content: flex-start;
+      gap: 4px;
     }
 
     &,
@@ -1472,7 +1480,7 @@ a.name-tag,
     }
 
     &--reorderable {
-      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content);
 
       .admin-list__item {
         grid-template-areas:
@@ -1481,7 +1489,9 @@ a.name-tag,
       }
 
       .admin-list__action-group {
-        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
       }
     }
   }
