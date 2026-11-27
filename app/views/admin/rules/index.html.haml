@@ -11,5 +11,5 @@
   .muted-hint.center-text
     = t 'admin.rules.empty'
 - else
-  %ol.admin-list.admin-list--reorderable{ role: 'list' }
+  %ol.admin-list.admin-list--without-badges{ role: 'list' }
     = render partial: 'rule', collection: @rules

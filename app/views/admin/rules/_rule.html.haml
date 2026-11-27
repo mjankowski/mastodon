@@ -9,14 +9,15 @@
       .admin-list__supporting-text
         = rule.hint
 
-  .admin-list__reorder
-    .admin-list__action-group
-      - if can?(:update, rule) && !rule_iteration.first?
-        = link_to move_up_admin_rule_path(rule), class: 'button button-secondary', method: :post, title: t('admin.rules.move_up'), 'aria-label': t('admin.rules.move_up') do
-          = material_symbol 'arrow_upward'
-      - if can?(:update, rule) && !rule_iteration.last?
-        = link_to move_down_admin_rule_path(rule), class: 'button button-secondary', method: :post, title: t('admin.rules.move_down'), 'aria-label': t('admin.rules.move_down') do
-          = material_symbol 'arrow_downward'
-
   .admin-list__actions
-    = link_to t('admin.rules.delete'), admin_rule_path(rule), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') } if can?(:destroy, rule)
+    .admin-list__action-group.admin-list__action-group--with-reordering
+      - if can?(:update, rule) && rule_iteration.size > 1
+        .admin-list__action-group
+          - unless rule_iteration.first?
+            = link_to move_up_admin_rule_path(rule), class: 'button button-secondary button--compact', method: :post, title: t('admin.rules.move_up'), 'aria-label': t('admin.rules.move_up') do
+              = material_symbol 'arrow_upward'
+          - unless rule_iteration.last?
+            = link_to move_down_admin_rule_path(rule), class: 'button button-secondary button--compact', method: :post, title: t('admin.rules.move_down'), 'aria-label': t('admin.rules.move_down') do
+              = material_symbol 'arrow_downward'
+
+      = link_to t('admin.rules.delete'), admin_rule_path(rule), class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('admin.accounts.are_you_sure') } if can?(:destroy, rule)

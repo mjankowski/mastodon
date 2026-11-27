@@ -1233,8 +1233,7 @@ a.name-tag,
   &__content,
   &__permissions,
   &__badges,
-  &__actions,
-  &__reorder {
+  &__actions {
     min-width: 0;
     padding: 8px 8px 16px;
     line-height: 18px;
@@ -1318,8 +1317,8 @@ a.name-tag,
     }
   }
 
-  &__actions,
-  &__reorder {
+  &__actions {
+    grid-area: actions;
     text-align: end;
 
     .button {
@@ -1328,15 +1327,18 @@ a.name-tag,
     }
   }
 
-  &__actions {
-    grid-area: actions;
-  }
-
   &__action-group {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
+
+    &--with-reordering {
+      @media screen and (max-width: $no-columns-breakpoint) {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+      }
+    }
   }
 
   @media screen and (max-width: $admin-list-breakpoint) {
@@ -1371,8 +1373,7 @@ a.name-tag,
       overflow-wrap: anywhere;
     }
 
-    &__actions,
-    &__reorder {
+    &__actions {
       align-self: start;
       padding-top: 0;
     }
@@ -1380,6 +1381,10 @@ a.name-tag,
     &__badges {
       align-self: start;
       padding-top: 0;
+    }
+
+    &__counter {
+      display: none;
     }
   }
 
@@ -1447,42 +1452,8 @@ a.name-tag,
     }
   }
 
-  &--reorderable {
-    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, max-content));
-
-    .admin-list__item {
-      grid-template-areas: 'content reorder actions';
-    }
-
-    .admin-list__reorder {
-      grid-area: reorder;
-    }
-
-    .admin-list__action-group {
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .admin-list__counter {
-      @media screen and (max-width: $admin-list-breakpoint) {
-        display: none;
-      }
-    }
-
-    @media screen and (max-width: $admin-list-breakpoint) {
-      grid-template-columns: minmax(0, 3fr) max-content minmax(0, 2fr);
-
-      .admin-list__item {
-        grid-template-areas:
-          'title title title'
-          'content reorder actions';
-      }
-    }
-  }
-
   @media screen and (max-width: $admin-list-compact-breakpoint) {
-    &__actions .button,
-    &__reorder .button {
+    &__actions .button:not(.button--compact) {
       min-height: 32px;
       padding: var(--space-1) var(--space-3);
       font-size: var(--fs-13);
@@ -1496,14 +1467,6 @@ a.name-tag,
 
     &__action-group {
       gap: 4px;
-    }
-
-    &--reorderable {
-      .admin-list__action-group {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: center;
-      }
     }
   }
 }
