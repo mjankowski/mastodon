@@ -914,7 +914,7 @@ en:
       enabled: Enabled
       opt_in: Opt-in
       opt_out: Opt-out
-      pending: Waiting for approval
+      pending: Waiting for relay's approval
       save_and_enable: Save and enable
       setup: Setup a relay connection
       signatures_not_enabled: Relays may not work correctly while secure mode or limited federation mode is enabled
