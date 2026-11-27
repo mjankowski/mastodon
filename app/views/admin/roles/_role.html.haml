@@ -12,9 +12,9 @@
       .muted-hint
         = t('admin.roles.everyone_full_description_html')
     - else
-      .muted-hint
+      .admin-list__group.muted-hint
         %abbr{ title: role.permissions_as_keys.map { |privilege| I18n.t("admin.roles.privileges.#{privilege}") }.join(', ') }= t('admin.roles.permissions_count', count: role.permissions_as_keys.size)
-      .muted-hint
+      .admin-list__group.muted-hint
         = link_to t('admin.roles.assigned_users', count: role.users.count), admin_accounts_path(role_ids: role.id)
 
   - unless role.everyone?
