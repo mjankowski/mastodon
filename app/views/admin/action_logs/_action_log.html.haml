@@ -9,10 +9,10 @@
           = t(chain_multiple_translations(action_log))
 
       - if action_log.moderation_subscription_id.present?
-        .muted-hint
+        .admin-list__supporting-text
           = action_log_subscription(action_log)
 
-      .muted-hint
+      .admin-list__supporting-text
         %time.formatted{ datetime: action_log.created_at.iso8601 }
           = l(action_log.created_at)
 

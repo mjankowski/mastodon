@@ -3,7 +3,7 @@
     .admin-list__title
       = link_to tag.formatted_name, admin_tag_path(tag.id)
 
-    .muted-hint
+    .admin-list__supporting-text
       - if tag.usable?
         = t('admin.tags.moderation.usable')
       - else
