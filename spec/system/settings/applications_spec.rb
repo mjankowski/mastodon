@@ -38,9 +38,7 @@ RSpec.describe 'Settings applications page' do
       expect(page)
         .to have_text(I18n.t('doorkeeper.applications.index.title'))
         .and have_text('My new app')
-        .and have_text('read')
-        .and have_text('write')
-        .and have_text('follow')
+        .and have_text('Defaults')
     end
 
     it 'does not save with invalid form values' do

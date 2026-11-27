@@ -7,7 +7,7 @@
 - if @applications.empty?
   .muted-hint.center-text= t 'doorkeeper.applications.index.empty'
 - else
-  %ul.admin-list.admin-list--without-badges{ role: 'list' }
+  %ul.admin-list{ role: 'list' }
     = render partial: 'application', collection: @applications
 
 = paginate @applications
