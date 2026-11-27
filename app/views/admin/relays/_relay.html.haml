@@ -3,8 +3,11 @@
     .admin-list__title
       = relay.uri
 
-    .muted-hint
-      = relay.display_name
+    - if relay.display_name.present?
+      .admin-list__group.muted-hint
+        = relay.display_name
+
+    .admin-list__group.muted-hint
       - if relay.bidirectional?
         = t 'admin.relays.bidirectional'
       - else
@@ -14,14 +17,17 @@
         = t 'admin.relays.opt_in'
       - else
         = t 'admin.relays.opt_out'
+
+    - if relay.pending?
+      .admin-list__group.muted-hint= t('admin.relays.pending')
+
   .admin-list__badges
-    %span.information-badge{ class: relay_badge_class(relay) }
-      - if relay.accepted?
-        = t 'admin.relays.enabled'
-      - elsif relay.pending?
-        = t 'admin.relays.pending'
-      - else
-        = t 'admin.relays.disabled'
+    - unless relay.pending?
+      %span.information-badge{ class: relay_badge_class(relay) }
+        - if relay.accepted?
+          = t 'admin.relays.enabled'
+        - else
+          = t 'admin.relays.disabled'
 
   .admin-list__actions
     .admin-list__buttons
