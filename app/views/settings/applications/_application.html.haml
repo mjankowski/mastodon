@@ -7,9 +7,9 @@
       - if application.website.present?
         .admin-list__supporting-text= application.website
 
-      .admin-list__supporting-text
-        - application.scopes.to_s.split.each do |scope|
-          = tag.samp(scope, class: 'information-badge', title: t("doorkeeper.scopes.#{scope}"))
+  .admin-list__badges
+    - if application.uses_default_scopes?
+      %span.information-badge= t('doorkeeper.applications.index.default_scopes')
 
   .admin-list__actions
     .admin-list__action-group
