@@ -3,11 +3,12 @@
     .admin-list__title
       = link_to truncate(announcement.text, length: 42), edit_admin_announcement_path(announcement)
 
-    .admin-list__supporting-text
-      - if announcement.scheduled_at.present?
-        = t('admin.announcements.scheduled_for', time: l(announcement.scheduled_at))
-      - else
-        = l(announcement.created_at)
+    .admin-list__body
+      .admin-list__supporting-text
+        - if announcement.scheduled_at.present?
+          = t('admin.announcements.scheduled_for', time: l(announcement.scheduled_at))
+        - else
+          = l(announcement.created_at)
 
   .admin-list__badges
     - if announcement.published?

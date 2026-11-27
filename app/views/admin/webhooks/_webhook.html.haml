@@ -3,8 +3,9 @@
     .admin-list__title
       = link_to webhook.url, admin_webhook_path(webhook)
 
-    .admin-list__supporting-text
-      %abbr{ title: webhook.events.join(', ') }= t('admin.webhooks.enabled_events', count: webhook.events.size)
+    .admin-list__body
+      .admin-list__supporting-text
+        %abbr{ title: webhook.events.join(', ') }= t('admin.webhooks.enabled_events', count: webhook.events.size)
 
   .admin-list__badges
     - if webhook.enabled?

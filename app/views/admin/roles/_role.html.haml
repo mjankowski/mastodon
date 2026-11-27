@@ -8,17 +8,18 @@
       - else
         = role_name
 
-    - if role.everyone?
-      .admin-list__section.admin-list__supporting-text
-        = t('admin.roles.everyone_full_description_html')
-    - else
-      .admin-list__section.admin-list__supporting-text
-        %abbr{ title: role.permissions_as_keys.map { |privilege| I18n.t("admin.roles.privileges.#{privilege}") }.join(', ') }= t('admin.roles.permissions_count', count: role.permissions_as_keys.size)
-      .admin-list__section.admin-list__supporting-text
-        = link_to t('admin.roles.assigned_users', count: role.users.count), admin_accounts_path(role_ids: role.id)
+    .admin-list__body
+      - if role.everyone?
+        .admin-list__section.admin-list__supporting-text
+          = t('admin.roles.everyone_full_description_html')
+      - else
+        .admin-list__section.admin-list__supporting-text
+          %abbr{ title: role.permissions_as_keys.map { |privilege| I18n.t("admin.roles.privileges.#{privilege}") }.join(', ') }= t('admin.roles.permissions_count', count: role.permissions_as_keys.size)
+        .admin-list__section.admin-list__supporting-text
+          = link_to t('admin.roles.assigned_users', count: role.users.count), admin_accounts_path(role_ids: role.id)
 
-    - if role.require_2fa?
-      .admin-list__section.admin-list__supporting-text= t('admin.roles.requires_2fa')
+      - if role.require_2fa?
+        .admin-list__section.admin-list__supporting-text= t('admin.roles.requires_2fa')
 
   - unless role.everyone?
     .admin-list__badges

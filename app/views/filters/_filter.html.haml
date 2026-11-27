@@ -3,31 +3,32 @@
     .admin-list__title
       = link_to filter.title, edit_filter_path(filter)
 
-    - unless filter.keywords.empty?
+    .admin-list__body
+      - unless filter.keywords.empty?
+        .admin-list__section
+          .admin-list__supporting-text
+            %strong= t('filters.index.keywords', count: filter.keywords.size)
+          .admin-list__supporting-text= filter_keywords(filter)
+
+      - unless filter.statuses.empty?
+        .admin-list__section
+          .admin-list__supporting-text
+            %strong= t('filters.index.statuses', count: filter.statuses.size)
+          .admin-list__supporting-text
+            = t('filters.index.statuses_long', count: filter.statuses.size)
+
       .admin-list__section
         .admin-list__supporting-text
-          %strong= t('filters.index.keywords', count: filter.keywords.size)
-        .admin-list__supporting-text= filter_keywords(filter)
-
-    - unless filter.statuses.empty?
-      .admin-list__section
+          %strong= t('filters.index.contexts', contexts: '')
         .admin-list__supporting-text
-          %strong= t('filters.index.statuses', count: filter.statuses.size)
-        .admin-list__supporting-text
-          = t('filters.index.statuses_long', count: filter.statuses.size)
+          = filter.context.map { |context| I18n.t("filters.contexts.#{context}") }.to_sentence
 
-    .admin-list__section
-      .admin-list__supporting-text
-        %strong= t('filters.index.contexts', contexts: '')
-      .admin-list__supporting-text
-        = filter.context.map { |context| I18n.t("filters.contexts.#{context}") }.to_sentence
-
-    - if filter.expires?
-      .admin-list__section.admin-list__supporting-text{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
-        - if filter.expired?
-          %span.negative-hint= t('invites.expired')
-        - else
-          = t('filters.index.expires_in', distance: distance_of_time_in_words_to_now(filter.expires_at))
+      - if filter.expires?
+        .admin-list__section.admin-list__supporting-text{ title: t('filters.index.expires_on', date: l(filter.expires_at)) }
+          - if filter.expired?
+            %span.negative-hint= t('invites.expired')
+          - else
+            = t('filters.index.expires_in', distance: distance_of_time_in_words_to_now(filter.expires_at))
 
   .admin-list__badges
     %span.information-badge= t("simple_form.labels.filters.actions.#{filter.filter_action}")

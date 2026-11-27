@@ -3,23 +3,24 @@
     .admin-list__title
       = relay.uri
 
-    - if relay.display_name.present?
+    .admin-list__body
+      - if relay.display_name.present?
+        .admin-list__section.admin-list__supporting-text
+          = relay.display_name
+
       .admin-list__section.admin-list__supporting-text
-        = relay.display_name
+        - if relay.bidirectional?
+          = t 'admin.relays.bidirectional'
+        - else
+          = t 'admin.relays.broadcast'
+        ·
+        - if relay.requires_opt_in?
+          = t 'admin.relays.opt_in'
+        - else
+          = t 'admin.relays.opt_out'
 
-    .admin-list__section.admin-list__supporting-text
-      - if relay.bidirectional?
-        = t 'admin.relays.bidirectional'
-      - else
-        = t 'admin.relays.broadcast'
-      ·
-      - if relay.requires_opt_in?
-        = t 'admin.relays.opt_in'
-      - else
-        = t 'admin.relays.opt_out'
-
-    - if relay.pending?
-      .admin-list__section.admin-list__supporting-text= t('admin.relays.pending')
+      - if relay.pending?
+        .admin-list__section.admin-list__supporting-text= t('admin.relays.pending')
 
   .admin-list__badges
     - unless relay.pending?
