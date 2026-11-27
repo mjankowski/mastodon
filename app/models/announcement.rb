@@ -47,6 +47,10 @@ class Announcement < ApplicationRecord
     text
   end
 
+  def summary
+    text.lines(chomp: true).first
+  end
+
   def publish!
     update!(published: true, published_at: Time.now.utc, scheduled_at: nil)
   end
