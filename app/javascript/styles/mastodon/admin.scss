@@ -4,6 +4,7 @@
 @use 'mixins';
 
 $admin-list-breakpoint: $no-columns-breakpoint;
+$admin-list-stacked-breakpoint: 480px;
 $no-columns-breakpoint: 890px;
 $sidebar-width: 288px;
 $main-column-width: 600px;
@@ -1423,6 +1424,64 @@ a.name-tag,
     .admin-list__counter {
       @media screen and (max-width: $admin-list-breakpoint) {
         display: none;
+      }
+    }
+  }
+
+  @media screen and (max-width: $admin-list-stacked-breakpoint) {
+    &__actions,
+    &__reorder {
+      text-align: start;
+    }
+
+    &__action-group {
+      justify-content: flex-start;
+    }
+
+    &,
+    &--with-permissions,
+    &--without-badges,
+    &--without-actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__item {
+      grid-template-areas:
+        'content'
+        'metadata'
+        'actions';
+    }
+
+    &--with-permissions .admin-list__item {
+      grid-template-areas:
+        'content'
+        'permissions'
+        'actions';
+    }
+
+    &--without-badges .admin-list__item {
+      grid-template-areas:
+        'content'
+        'actions';
+    }
+
+    &--without-actions .admin-list__item {
+      grid-template-areas:
+        'content'
+        'metadata';
+    }
+
+    &--reorderable {
+      grid-template-columns: max-content minmax(0, 1fr);
+
+      .admin-list__item {
+        grid-template-areas:
+          'content content'
+          'reorder actions';
+      }
+
+      .admin-list__action-group {
+        align-items: flex-start;
       }
     }
   }
