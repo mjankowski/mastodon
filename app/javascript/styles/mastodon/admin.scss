@@ -1268,6 +1268,20 @@ a.name-tag,
     min-width: 0;
   }
 
+  &__group {
+    padding-bottom: 8px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &__description {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   &__title {
     font-size: 18px;
     line-height: 27px;

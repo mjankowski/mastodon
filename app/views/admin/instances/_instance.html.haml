@@ -3,30 +3,39 @@
     .admin-list__title
       = link_to instance.domain, admin_instance_path(instance)
 
-    .muted-hint
-      - if instance.domain_block
-        = policy_list(instance.domain_block)
-      - elsif instance.domain_allow
-        = t('admin.accounts.whitelisted')
-      - else
-        = t('admin.accounts.no_limits_imposed')
+    - if instance.unavailable?
+      .admin-list__group.muted-hint
+        %span.negative-hint{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.unavailable')
+    - elsif instance.failing?
+      .admin-list__group.muted-hint
+        %span.warning-hint{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.failing')
 
     - if instance.domain_block
-      - if instance.domain_block.public_comment.present?
-        .muted-hint
-          #{t('admin.domain_blocks.public_comment')}: #{instance.domain_block.public_comment.truncate(42)}
-      - if instance.domain_block.private_comment.present?
-        .muted-hint
-          #{t('admin.domain_blocks.private_comment')}: #{instance.domain_block.private_comment.truncate(42)}
+      - if instance.domain_block.policies.any?
+        .admin-list__group.muted-hint= policy_list(instance.domain_block)
 
-    .muted-hint
+      - if instance.domain_block.public_comment.present?
+        .admin-list__group
+          .muted-hint
+            %strong= t('admin.domain_blocks.public_comment')
+          %p.muted-hint.admin-list__description= instance.domain_block.public_comment
+      - if instance.domain_block.private_comment.present?
+        .admin-list__group
+          .muted-hint
+            %strong= t('admin.domain_blocks.private_comment')
+          %p.muted-hint.admin-list__description= instance.domain_block.private_comment
+
+    .admin-list__group.muted-hint
       = t('admin.instances.known_accounts', count: instance.accounts_count)
 
   .admin-list__badges
-    - if instance.unavailable?
-      %span.information-badge.reject{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.unavailable')
-    - elsif instance.failing?
-      %span.information-badge.limit{ title: t('admin.instances.availability.warning') }= t('admin.instances.delivery.failing')
+    - if instance.domain_block
+      - policy = instance.domain_block.policies.first
+      - if policy.present?
+        %span.information-badge.reject{ title: policy_list(instance.domain_block) }
+          = t("admin.instances.content_policies.policies.#{policy}")
+    - elsif instance.domain_allow
+      %span.information-badge.accept= t('admin.accounts.whitelisted')
 
   .admin-list__actions
     = link_to t('generic.view'), admin_instance_path(instance), class: 'button button-secondary'
