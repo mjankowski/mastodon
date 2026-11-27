@@ -3,17 +3,18 @@
     .admin-list__title
       = link_to tag.formatted_name, admin_tag_path(tag.id)
 
-    .admin-list__supporting-text
-      - if tag.usable?
-        = t('admin.tags.moderation.usable')
-      - else
-        = t('admin.tags.moderation.not_usable')
+    .admin-list__body
+      .admin-list__supporting-text
+        - if tag.usable?
+          = t('admin.tags.moderation.usable')
+        - else
+          = t('admin.tags.moderation.not_usable')
 
-      ·
-      - if tag.trendable?
-        = t('admin.tags.moderation.trendable')
-      - else
-        = t('admin.tags.moderation.not_trendable')
+        ·
+        - if tag.trendable?
+          = t('admin.tags.moderation.trendable')
+        - else
+          = t('admin.tags.moderation.not_trendable')
 
   .admin-list__badges
     - if tag.requested_review?

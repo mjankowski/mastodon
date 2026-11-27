@@ -6,13 +6,14 @@
       .admin-list__title
         = link_to strike_action_label(appeal), admin_disputes_strike_path(appeal.strike)
 
-      .admin-list__supporting-text
-        %time.formatted{ datetime: appeal.strike.created_at.iso8601 }
-          = l(appeal.strike.created_at)
+      .admin-list__body
+        .admin-list__supporting-text
+          %time.formatted{ datetime: appeal.strike.created_at.iso8601 }
+            = l(appeal.strike.created_at)
 
-        - if appeal.strike.report_id.present?
-          ·
-          = t('admin.reports.title', id: appeal.strike.report_id)
+          - if appeal.strike.report_id.present?
+            ·
+            = t('admin.reports.title', id: appeal.strike.report_id)
 
   .admin-list__badges
     - if appeal.approved?

@@ -4,7 +4,7 @@
 @use 'mixins';
 
 $admin-list-breakpoint: $no-columns-breakpoint;
-$admin-list-stacked-breakpoint: 480px;
+$admin-list-compact-breakpoint: 480px;
 $no-columns-breakpoint: 890px;
 $sidebar-width: 288px;
 $main-column-width: 600px;
@@ -1336,15 +1336,41 @@ a.name-tag,
 
     &__item {
       grid-template-areas:
+        'title title'
         'content actions'
         'metadata actions';
     }
 
-    &__content {
-      padding-bottom: 8px;
+    &__content,
+    &__details {
+      display: contents;
+    }
+
+    &__title {
+      grid-area: title;
+      align-self: start;
+      min-width: 0;
+      padding: 8px 8px 0;
+    }
+
+    &__body {
+      grid-area: content;
+      align-self: start;
+      min-width: 0;
+      padding: 0 8px 8px;
+      line-height: 18px;
+      background: var(--color-bg-primary);
+      overflow-wrap: anywhere;
+    }
+
+    &__actions,
+    &__reorder {
+      align-self: start;
+      padding-top: 0;
     }
 
     &__badges {
+      align-self: start;
       padding-top: 0;
     }
   }
@@ -1365,10 +1391,11 @@ a.name-tag,
     }
 
     @media screen and (max-width: $admin-list-breakpoint) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 
       .admin-list__item {
         grid-template-areas:
+          'title title'
           'content actions'
           'permissions actions';
       }
@@ -1380,6 +1407,16 @@ a.name-tag,
 
     .admin-list__item {
       grid-template-areas: 'content actions';
+    }
+
+    @media screen and (max-width: $admin-list-breakpoint) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+      .admin-list__item {
+        grid-template-areas:
+          'title title'
+          'content actions';
+      }
     }
   }
 
@@ -1395,6 +1432,7 @@ a.name-tag,
 
       .admin-list__item {
         grid-template-areas:
+          'title'
           'content'
           'metadata';
       }
@@ -1422,9 +1460,19 @@ a.name-tag,
         display: none;
       }
     }
+
+    @media screen and (max-width: $admin-list-breakpoint) {
+      grid-template-columns: minmax(0, 3fr) max-content minmax(0, 2fr);
+
+      .admin-list__item {
+        grid-template-areas:
+          'title title title'
+          'content reorder actions';
+      }
+    }
   }
 
-  @media screen and (max-width: $admin-list-stacked-breakpoint) {
+  @media screen and (max-width: $admin-list-compact-breakpoint) {
     &__actions .button,
     &__reorder .button {
       min-height: 32px;
@@ -1442,48 +1490,7 @@ a.name-tag,
       gap: 4px;
     }
 
-    &,
-    &--with-permissions,
-    &--without-badges,
-    &--without-actions {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    &__item {
-      grid-template-areas:
-        'content'
-        'metadata'
-        'actions';
-    }
-
-    &--with-permissions .admin-list__item {
-      grid-template-areas:
-        'content'
-        'permissions'
-        'actions';
-    }
-
-    &--without-badges .admin-list__item {
-      grid-template-areas:
-        'content'
-        'actions';
-    }
-
-    &--without-actions .admin-list__item {
-      grid-template-areas:
-        'content'
-        'metadata';
-    }
-
     &--reorderable {
-      grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content);
-
-      .admin-list__item {
-        grid-template-areas:
-          'content content'
-          'reorder actions';
-      }
-
       .admin-list__action-group {
         flex-direction: row;
         flex-wrap: nowrap;
