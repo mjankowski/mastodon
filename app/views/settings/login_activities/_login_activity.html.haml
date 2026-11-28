@@ -1,10 +1,23 @@
-.log-entry
-  .log-entry__header
-    .log-entry__avatar
-      .indicator-icon{ class: login_activity.success? ? 'success' : 'failure' }
-        = material_symbol login_activity.success? ? 'check' : 'close'
-    .log-entry__content
-      .log-entry__title
-        = login_activity_title(login_activity)
-      .log-entry__timestamp
+%li.admin-list__item{ id: dom_id(login_activity) }
+  .admin-list__content
+    .admin-list__title
+      = login_activity_title(login_activity)
+
+    .admin-list__body
+      .admin-list__supporting-text
         %time.formatted{ datetime: login_activity.created_at.iso8601 }= l(login_activity.created_at)
+
+      %dl
+        %dt= t('sessions.ip')
+        %dd
+          %samp= login_activity.ip
+
+        %dt= t('sessions.browser')
+        %dd
+          %span{ title: login_activity.user_agent }= login_activity_browser_description(login_activity)
+
+  .admin-list__badges
+    - if login_activity.success?
+      %span.information-badge.accept= t('login_activities.success')
+    - else
+      %span.information-badge.reject= t('login_activities.failure')
