@@ -24,7 +24,9 @@ RSpec.describe 'Admin Reports' do
         .to have_text(resolved_report.comment)
         .and have_no_text(unresolved_report.comment)
 
-      click_on resolved_report.comment
+      within "#report_#{resolved_report.id}" do
+        click_on I18n.t('generic.view')
+      end
       expect(page)
         .to have_title(I18n.t('admin.reports.report', id: resolved_report.id))
         .and have_text(resolved_report.comment)
