@@ -14,30 +14,38 @@
         &nbsp;
         = t 'two_factor_authentication.enabled'
 
-.table-wrapper
-  %table.table
-    %thead
-      %tr
-        %th= t('two_factor_authentication.methods')
-        %th
-    %tbody
-      %tr
-        %td= t('two_factor_authentication.otp')
+%ul.admin-list{ role: 'list' }
+  %li.admin-list__item
+    .admin-list__content
+      .admin-list__title
+        = t('two_factor_authentication.otp')
+
+    .admin-list__badges
+      - if current_user.otp_enabled?
+        %span.information-badge.accept= t('two_factor_authentication.method_enabled')
+
+    .admin-list__actions
+      .admin-list__action-group
         - if current_user.otp_enabled?
-          %td
-            = table_link_to 'edit', t('two_factor_authentication.edit'), settings_otp_authentication_path, method: :get
-            = table_link_to 'delete', t('otp_authentication.delete'), settings_otp_authentication_path, method: :delete, data: { confirm: t('otp_authentication.delete_confirmation') }
+          = link_to t('two_factor_authentication.edit'), settings_otp_authentication_path, class: 'button button-secondary'
+          = link_to t('otp_authentication.delete'), settings_otp_authentication_path, class: 'button button-secondary button--destructive', method: :delete, data: { confirm: t('otp_authentication.delete_confirmation') }
         - else
-          %td
-            = table_link_to 'add', t('two_factor_authentication.add'), settings_otp_authentication_path, method: :get
-      %tr
-        %td= t('two_factor_authentication.webauthn')
-        - if current_user.webauthn_enabled?
-          %td
-            = table_link_to 'edit', t('two_factor_authentication.edit'), settings_webauthn_credentials_path, method: :get
-        - else
-          %td
-            = table_link_to 'key', t('two_factor_authentication.add'), new_settings_webauthn_credential_path, method: :get
+          = link_to t('two_factor_authentication.add'), settings_otp_authentication_path, class: 'button button-secondary'
+
+  %li.admin-list__item
+    .admin-list__content
+      .admin-list__title
+        = t('two_factor_authentication.webauthn')
+
+    .admin-list__badges
+      - if current_user.webauthn_enabled?
+        %span.information-badge.accept= t('two_factor_authentication.method_enabled')
+
+    .admin-list__actions
+      - if current_user.webauthn_enabled?
+        = link_to t('two_factor_authentication.edit'), settings_webauthn_credentials_path, class: 'button button-secondary'
+      - else
+        = link_to t('two_factor_authentication.add'), new_settings_webauthn_credential_path, class: 'button button-secondary'
 
 - if current_user.otp_backup_codes.present?
   %hr.spacer/
