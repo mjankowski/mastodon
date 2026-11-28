@@ -9,7 +9,7 @@
   .muted-hint.center-text
     = t 'login_activities.empty'
 - else
-  .announcements-list
+  %ul.admin-list.admin-list--without-actions{ role: 'list' }
     = render partial: 'login_activity', collection: @login_activities
 
 = paginate @login_activities
