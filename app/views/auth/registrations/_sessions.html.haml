@@ -5,13 +5,5 @@
 
 %hr.spacer/
 
-.table-wrapper
-  %table.table.inline-table
-    %thead
-      %tr
-        %th= t 'sessions.browser'
-        %th= t 'sessions.ip'
-        %th= t 'sessions.activity'
-        %th
-    %tbody
-      = render partial: 'session', collection: sessions
+%ul.admin-list{ role: 'list' }
+  = render partial: 'session', collection: sessions
