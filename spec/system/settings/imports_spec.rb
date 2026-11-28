@@ -67,7 +67,9 @@ RSpec.describe 'Settings Imports' do
 
     it 'schedules the import and returns to the imports page' do
       visit settings_imports_path
-      click_on I18n.t('imports.states.unconfirmed')
+      within "#bulk_import_#{bulk_import.id}" do
+        click_on I18n.t('generic.view')
+      end
 
       expect(page)
         .to have_current_path(settings_import_path(bulk_import))
@@ -89,7 +91,9 @@ RSpec.describe 'Settings Imports' do
 
     it 'deletes the unconfirmed import and returns to the imports page' do
       visit settings_imports_path
-      click_on I18n.t('imports.states.unconfirmed')
+      within "#bulk_import_#{bulk_import.id}" do
+        click_on I18n.t('generic.view')
+      end
 
       expect { click_on I18n.t('generic.cancel') }
         .to change { BulkImport.exists?(bulk_import.id) }.from(true).to(false)
