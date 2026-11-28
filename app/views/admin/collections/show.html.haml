@@ -12,10 +12,8 @@
 
 %h3= t('admin.collections.accounts')
 
-.batch-table
-  .batch-table__toolbar
-  .batch-table__body
-    - if @collection.accepted_collection_items.none?
-      = nothing_here 'nothing-here--under-tabs'
-    - else
-      = render partial: 'admin/accounts/account', collection: @collection.accepted_collection_items.map(&:account)
+- if @collection.accepted_collection_items.none?
+  = nothing_here
+- else
+  %ul.admin-list{ role: 'list' }
+    = render partial: 'admin/accounts/account', collection: @collection.accepted_collection_items.map(&:account)

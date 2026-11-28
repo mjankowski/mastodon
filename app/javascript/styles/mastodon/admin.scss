@@ -1150,6 +1150,29 @@ a.name-tag,
   text-align: center;
 }
 
+.batch-table--with-admin-list {
+  .batch-table__toolbar {
+    border: 0;
+    border-radius: 0;
+    height: auto;
+    min-height: 47px;
+  }
+
+  .batch-table__toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-inline-end: 8px;
+  }
+
+  @media screen and (max-width: $no-columns-breakpoint) {
+    .batch-table__toolbar__select {
+      padding: 4px 8px;
+    }
+  }
+}
+
 .admin-list {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 3fr);
@@ -1288,6 +1311,7 @@ a.name-tag,
     line-height: 27px;
     font-weight: 700;
     margin-bottom: 4px;
+    overflow-wrap: anywhere;
 
     &--truncated {
       @include mixins.text-ellipsis;
@@ -1314,6 +1338,13 @@ a.name-tag,
   &__actions {
     grid-area: actions;
     text-align: end;
+
+    .emojione {
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      object-fit: contain;
+    }
 
     .button {
       max-width: 100%;
@@ -1425,6 +1456,77 @@ a.name-tag,
           'title'
           'content'
           'metadata';
+      }
+    }
+  }
+
+  &__selection {
+    grid-area: selection;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 8px 16px;
+    cursor: pointer;
+
+    @media screen and (max-width: $no-columns-breakpoint) {
+      padding: 4px 8px;
+    }
+  }
+
+  &--selectable {
+    grid-template-columns: max-content minmax(0, 5fr) minmax(0, 2fr) minmax(
+        0,
+        3fr
+      );
+
+    .admin-list__item {
+      grid-template-areas: 'selection content metadata actions';
+    }
+
+    &.admin-list--without-badges {
+      grid-template-columns: max-content minmax(0, 1fr) minmax(0, max-content);
+
+      .admin-list__item {
+        grid-template-areas: 'selection content actions';
+      }
+    }
+
+    &.admin-list--without-actions {
+      grid-template-columns: max-content minmax(0, 7fr) minmax(0, 3fr);
+
+      .admin-list__item {
+        grid-template-areas: 'selection content metadata';
+      }
+    }
+
+    @media screen and (max-width: $admin-list-breakpoint) {
+      &,
+      &.admin-list--without-badges {
+        grid-template-columns: max-content minmax(0, 3fr) minmax(0, 2fr);
+      }
+
+      .admin-list__item {
+        grid-template-areas:
+          'selection title title'
+          'selection content actions'
+          'selection metadata actions';
+      }
+
+      &.admin-list--without-badges .admin-list__item {
+        grid-template-areas:
+          'selection title title'
+          'selection content actions';
+      }
+
+      &.admin-list--without-actions {
+        grid-template-columns: max-content minmax(0, 1fr);
+
+        .admin-list__item {
+          grid-template-areas:
+            'selection title'
+            'selection content'
+            'selection metadata';
+        }
       }
     }
   }

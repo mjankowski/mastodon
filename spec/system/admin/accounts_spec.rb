@@ -30,7 +30,7 @@ RSpec.describe 'Admin::Accounts' do
         click_on I18n.t('admin.accounts.search')
 
         expect(page)
-          .to have_css('table.accounts-table tr', count: 1)
+          .to have_css('ul.admin-list--selectable > li.admin-list__item', count: 1)
           .and have_link(href: admin_account_path(newer_account.id))
           .and have_no_link(href: admin_account_path(older_account.id))
 
@@ -38,7 +38,7 @@ RSpec.describe 'Admin::Accounts' do
 
         expect(page)
           .to have_field('username', with: 'pagination_')
-          .and have_css('table.accounts-table tr', count: 1)
+          .and have_css('ul.admin-list--selectable > li.admin-list__item', count: 1)
           .and have_link(href: admin_account_path(older_account.id))
           .and have_no_link(href: admin_account_path(newer_account.id))
       end

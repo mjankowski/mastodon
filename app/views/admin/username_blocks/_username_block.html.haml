@@ -1,11 +1,17 @@
-.batch-table__row
-  %label.batch-table__row__select.batch-table__row__select--aligned.batch-checkbox
+%li.admin-list__item
+  %label.admin-list__selection.batch-checkbox
     = f.check_box :username_block_ids, { multiple: true, include_hidden: false }, username_block.id
     .sr-only= username_block.username
-  .batch-table__row__content.pending-account
-    .pending-account__header
-      = username_block_link(username_block)
-      %br/
+
+  .admin-list__content
+    .admin-list__title
+      = link_to username_block.username, edit_admin_username_block_path(username_block)
+
+    .admin-list__body
+      .admin-list__supporting-text= t("admin.username_blocks.comparison.#{username_block.comparison}")
+
+  .admin-list__badges
+    %span.information-badge
       - if username_block.allow_with_approval?
         = t('admin.email_domain_blocks.allow_registrations_with_approval')
       - else

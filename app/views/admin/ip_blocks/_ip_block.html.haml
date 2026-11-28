@@ -1,11 +1,15 @@
-.batch-table__row
-  %label.batch-table__row__select.batch-table__row__select--aligned.batch-checkbox
+%li.admin-list__item
+  %label.admin-list__selection.batch-checkbox
     = f.check_box :ip_block_ids, { multiple: true, include_hidden: false }, ip_block.id
-  .batch-table__row__content.pending-account
-    .pending-account__header
+    .sr-only= ip_block.to_cidr
+
+  .admin-list__content
+    .admin-list__title
       %samp= link_to ip_block.to_cidr, admin_accounts_path(ip: ip_block.to_cidr)
+
+    .admin-list__body
       - if ip_block.comment.present?
-        ·
-        = ip_block.comment
-      %br/
-      = t("simple_form.labels.ip_block.severities.#{ip_block.severity}")
+        .admin-list__supporting-text= ip_block.comment
+
+  .admin-list__badges
+    %span.information-badge= t("simple_form.labels.ip_block.severities.#{ip_block.severity}")

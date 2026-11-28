@@ -66,7 +66,7 @@ RSpec.describe 'Admin::IpBlocks' do
     end
 
     def check_item
-      within '.batch-table__row' do
+      within 'ul.admin-list--selectable > li.admin-list__item' do
         find_field(type: 'checkbox').check
       end
     end
