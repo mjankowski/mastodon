@@ -1,0 +1,48 @@
+.report-card__summary__item{ id: dom_id(report) }
+  .report-card__summary__item__actions
+    = link_to t('generic.view'), admin_report_path(report), class: 'button button-secondary'
+
+  %dl
+    %dt= t('admin.reports.reported_by')
+    %dd
+      - if report.account.instance_actor?
+        = site_hostname
+      - elsif report.local?
+        = admin_account_link_to report.account
+      - else
+        = report.account.domain
+
+    - if report.assigned_account.present?
+      %dt= t('admin.reports.assigned')
+      %dd= admin_account_link_to report.assigned_account
+
+    :ruby
+      statuses_count = report.status_ids.size
+      media_attachments_count = report.media_attachments_count
+      collections_count = report.collections.size
+
+    - if statuses_count.positive? || media_attachments_count.positive? || collections_count.positive?
+      %dt= t('admin.reports.reported_content')
+      %dd
+        = link_to admin_report_path(report) do
+          - if statuses_count.positive?
+            %span.report-card__summary__item__icon{ title: t('admin.accounts.statuses') }
+              = material_symbol('comment')
+              = statuses_count
+
+          - if media_attachments_count.positive?
+            %span.report-card__summary__item__icon{ title: t('admin.accounts.media_attachments') }
+              = material_symbol('photo_camera')
+              = media_attachments_count
+
+          - if collections_count.positive?
+            %span.report-card__summary__item__icon{ title: t('admin.accounts.collections') }
+              = material_symbol('category')
+              = collections_count
+
+    - if report.forwarded?
+      %dt= t('admin.reports.forwarded_to_label')
+      %dd= report.target_account.domain
+
+    %dt= t('admin.reports.comment.label')
+    %dd= report.comment.presence || t('admin.reports.comment.none')

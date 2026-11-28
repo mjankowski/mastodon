@@ -1,0 +1,32 @@
+%li.admin-list__item{ id: dom_id(account) }
+  .admin-list__content.admin-list__content--with-avatar
+    = image_tag account.avatar.url(:original), alt: '', width: 40, height: 40, class: 'admin-list__avatar'
+
+    .admin-list__details
+      .admin-list__title
+        = link_to admin_account_path(account.id) do
+          %bdi.emojify= display_name(account, custom_emojify: true)
+
+      .admin-list__body
+        .admin-list__supporting-text
+          @#{account.acct}
+
+        .admin-list__supporting-text
+          = link_to t('admin.reports.account.notes', count: account.targeted_moderation_notes.count), admin_account_path(account.id)
+
+  .admin-list__badges
+    - if account.suspended?
+      %span.information-badge.reject= t('admin.accounts.suspended')
+    - elsif account.deleted?
+      %span.information-badge.reject= t('admin.accounts.deleted')
+    - elsif account.silenced?
+      %span.information-badge.reject= t('admin.accounts.silenced')
+    - elsif account.user_disabled?
+      %span.information-badge.reject= t('admin.accounts.disabled')
+
+  .admin-list__actions
+    = link_to t('generic.view'), admin_account_path(account.id), class: 'button button-secondary'
+
+  .admin-list__footer
+    .report-card__summary
+      = render partial: 'report', collection: reports
