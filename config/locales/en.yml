@@ -2078,6 +2078,7 @@ en:
       muting: Muting list
     upload: Upload
   invites:
+    autofollow: Autofollow
     delete: Deactivate
     expired: Expired
     expires_in:
@@ -2095,9 +2096,11 @@ en:
       one: 1 use
       other: "%{count} uses"
     max_uses_prompt: No limit
+    never_expires: Never expires
     prompt: Generate and share links with others to grant access to this server
     table:
       expires_at: Expires
+      status: Status
       uses: Uses
     title: Invite people
   link_preview:
