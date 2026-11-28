@@ -15,13 +15,5 @@
 %hr.spacer
 
 - unless @software_updates.empty?
-  .table-wrapper
-    %table.table
-      %thead
-        %tr
-          %th= t('admin.software_updates.version')
-          %th= t('admin.software_updates.type')
-          %th
-          %th
-      %tbody
-        = render collection: @software_updates, partial: 'admin/software_updates/software_update'
+  %ul.admin-list{ role: 'list' }
+    = render collection: @software_updates, partial: 'admin/software_updates/software_update'
