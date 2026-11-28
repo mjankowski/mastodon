@@ -1,0 +1,28 @@
+%li.admin-list__item{ id: dom_id(bulk_import) }
+  .admin-list__content
+    .admin-list__title
+      = t("imports.types.#{bulk_import.type}")
+
+    .admin-list__body
+      %dl
+        %dt= t('imports.imported')
+        %dd
+          #{bulk_import.imported_items} / #{bulk_import.total_items}
+
+        %dt= t('imports.time_started')
+        %dd
+          %time.formatted{ datetime: bulk_import.created_at.iso8601, title: l(bulk_import.created_at) }
+            = l(bulk_import.created_at)
+
+        - if bulk_import.failure_count.positive?
+          %dt= t('imports.failures')
+          %dd= bulk_import.failure_count
+
+  .admin-list__badges
+    %span.information-badge= t("imports.states.#{bulk_import.state}")
+
+  .admin-list__actions
+    - if bulk_import.state_unconfirmed?
+      = link_to t('generic.view'), settings_import_path(bulk_import), class: 'button button-secondary'
+    - elsif bulk_import.state_finished? && bulk_import.failure_count.positive?
+      = link_to t('imports.download_failures'), failures_settings_import_path(bulk_import, format: bulk_import.custom_filters? ? :json : :csv), class: 'button button-secondary'
