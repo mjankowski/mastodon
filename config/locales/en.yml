@@ -2560,6 +2560,7 @@ en:
     enabled_success: Two-factor authentication successfully enabled
     generate_recovery_codes: Generate recovery codes
     lost_recovery_codes: Recovery codes allow you to regain access to your account if you lose your phone. If you've lost your recovery codes, you can regenerate them here. Your old recovery codes will be invalidated.
+    method_enabled: Enabled
     methods: Two-factor methods
     otp: Authenticator app
     recovery_codes: Backup recovery codes
