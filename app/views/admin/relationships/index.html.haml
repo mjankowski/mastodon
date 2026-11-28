@@ -25,13 +25,13 @@
 %hr.spacer/
 
 = form_with model: @form, url: batch_admin_accounts_path do |f|
-  .batch-table
+  .batch-table.batch-table--with-admin-list
     .batch-table__toolbar
       %label.batch-table__toolbar__select.batch-checkbox-all
         = check_box_tag :batch_checkbox_all, nil, false
       .batch-table__toolbar__actions
-        = f.button safe_join([material_symbol('lock'), t('admin.accounts.perform_full_suspension')]),
-                   class: 'table-action-link',
+        = f.button t('admin.accounts.perform_full_suspension'),
+                   class: 'button button-secondary button--destructive',
                    data: { confirm: t('admin.reports.are_you_sure') },
                    name: :suspend,
                    type: :submit
@@ -39,6 +39,7 @@
       - if @accounts.empty?
         = nothing_here 'nothing-here--under-tabs'
       - else
-        = render partial: 'admin/accounts/account', collection: @accounts, locals: { f: f }
+        %ul.admin-list.admin-list--selectable{ role: 'list' }
+          = render partial: 'admin/accounts/account', collection: @accounts, locals: { f: f }
 
 = paginate @accounts

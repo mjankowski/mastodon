@@ -1,36 +1,64 @@
-.batch-table__row{ class: [!account.unavailable? && account.user_pending? && 'batch-table__row--attention', (account.unavailable? || account.user_unconfirmed?) && 'batch-table__row--muted'] }
-  %label.batch-table__row__select.batch-table__row__select--aligned.batch-checkbox
-    - if local_assigns[:f].present?
+%li.admin-list__item{ class: (account.unavailable? || account.user_unconfirmed?) && 'admin-list__item--muted' }
+  - if local_assigns[:f].present?
+    %label.admin-list__selection.batch-checkbox
       = f.check_box :account_ids, { multiple: true, include_hidden: false }, account.id
-  .batch-table__row__content.batch-table__row__content--unpadded
-    %table.accounts-table
-      %tbody
-        %tr
-          %td
-            = account_link_to account, path: admin_account_path(account.id)
-          %td.accounts-table__count.optional
+      .sr-only= account.acct
+
+  .admin-list__content.admin-list__content--with-avatar
+    = image_tag full_asset_url(current_account&.user&.setting_auto_play_gif ? account.avatar_original_url : account.avatar_static_url), alt: '', width: 40, height: 40, class: 'admin-list__avatar'
+
+    .admin-list__details
+      .admin-list__title
+        = link_to admin_account_path(account.id) do
+          %bdi.emojify= display_name(account, custom_emojify: true)
+
+      .admin-list__body
+        .admin-list__supporting-text
+          @#{account.acct}
+
+        %dl
+          %dt= t('admin.accounts.activity')
+          %dd
             - if account.unavailable? || account.user_pending?
               \-
             - else
               = friendly_number_to_human account.statuses_count
-            %small= t('accounts.posts', count: account.statuses_count)
-          %td.accounts-table__count.optional
-            - if account.unavailable? || account.user_pending?
-              \-
-            - else
+              = t('accounts.posts', count: account.statuses_count)
+              ·
               = friendly_number_to_human account.followers_count
-            %small= t('accounts.followers', count: account.followers_count)
-          %td.accounts-table__count
-            = relevant_account_timestamp(account)
-            %small= t('accounts.last_active')
-          %td.accounts-table__extra
-            - if account.local?
+              = t('accounts.followers', count: account.followers_count)
+
+          %dt= t('accounts.last_active')
+          %dd= relevant_account_timestamp(account)
+
+          - if account.local?
+            %dt= t('admin.accounts.email')
+            %dd
               - if account.user_email
                 = link_to account.user_email_domain, admin_accounts_path(email: "%@#{account.user_email_domain}"), title: account.user_email
               - else
                 \-
-              %br/
-              %samp.ellipsized-ip= relevant_account_ip(account, params[:ip])
-    - if !account.unavailable? && account.user_pending? && account.user&.invite_request&.text.present?
-      .batch-table__row__content__quote
-        %p= account.user&.invite_request&.text
+            %dt= t('admin.accounts.ip')
+            %dd
+              %samp= relevant_account_ip(account, params[:ip])
+
+  .admin-list__badges
+    - if account.suspended?
+      %span.information-badge.reject= t('admin.accounts.suspended')
+    - elsif account.deleted?
+      %span.information-badge.reject= t('admin.accounts.deleted')
+    - elsif account.user_pending?
+      %span.information-badge.limit= t('admin.accounts.moderation.pending')
+    - elsif account.user_unconfirmed?
+      %span.information-badge= t('admin.accounts.confirming')
+    - elsif account.user_disabled?
+      %span.information-badge.reject= t('admin.accounts.disabled')
+    - elsif account.silenced?
+      %span.information-badge.limit= t('admin.accounts.silenced')
+
+  .admin-list__actions
+    = link_to t('generic.view'), admin_account_path(account.id), class: 'button button-secondary'
+
+  - if !account.unavailable? && account.user_pending? && account.user&.invite_request&.text.present?
+    .admin-list__footer
+      %p= account.user&.invite_request&.text

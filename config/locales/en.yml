@@ -55,6 +55,7 @@ en:
       created_msg: Moderation note successfully created!
       destroyed_msg: Moderation note successfully destroyed!
     accounts:
+      activity: Activity
       add_email_domain_block: Block email domain
       approve: Approve
       approved_msg: Successfully approved %{username}'s sign-up application
@@ -430,6 +431,7 @@ en:
     custom_emojis:
       assign_category: Assign category
       by_domain: Domain
+      category: Category
       copied_msg: Successfully created local copy of the emoji
       copy: Copy
       copy_failed_msg: Could not make a local copy of that emoji
@@ -447,6 +449,7 @@ en:
       image_hint: PNG or GIF up to %{size}
       list: List
       listed: Listed
+      listing: Listing
       new:
         title: Add new custom emoji
       no_emoji_selected: No emojis were changed as none were selected
@@ -550,7 +553,7 @@ en:
       view: View domain block
     email_domain_blocks:
       add_new: Add new
-      allow_registrations_with_approval: Allow registrations with approval
+      allow_registrations_with_approval: Approval required
       attempts_over_week:
         one: "%{count} attempt over the last week"
         other: "%{count} sign-up attempts over the last week"
@@ -1516,8 +1519,8 @@ en:
       add_new: Add new
       block_registrations: Block registrations
       comparison:
-        contains: Contains
-        equals: Equals
+        contains: Partial match
+        equals: Exact match
       contains_html: Contains %{string}
       created_msg: Successfully created username rule
       delete: Delete

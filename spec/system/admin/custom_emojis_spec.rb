@@ -118,8 +118,8 @@ RSpec.describe 'Admin::CustomEmojis' do
 
     def expect_listed_emojis(*emojis)
       within '.batch-table__body' do
-        expect(page).to have_css('.batch-table__row', count: emojis.size)
-        emojis.each { |emoji| expect(page).to have_text(":#{emoji.shortcode}:") }
+        expect(page).to have_css('ul.admin-list--selectable > li.admin-list__item', count: emojis.size)
+        emojis.each { |emoji| expect(page).to have_css('.admin-list__title', text: emoji.shortcode) }
       end
     end
   end

@@ -23,14 +23,14 @@
   = hidden_field_tag :page, params[:page] || 1
   = hidden_field_tag :ip, params[:ip] if params[:ip].present?
 
-  .batch-table
+  .batch-table.batch-table--with-admin-list
     .batch-table__toolbar
       %label.batch-table__toolbar__select.batch-checkbox-all
         = check_box_tag :batch_checkbox_all, nil, false
       .batch-table__toolbar__actions
         - if can?(:destroy, :ip_block)
-          = f.button safe_join([material_symbol('close'), t('admin.ip_blocks.delete')]),
-                     class: 'table-action-link',
+          = f.button t('admin.ip_blocks.delete'),
+                     class: 'button button-secondary button--destructive',
                      data: { confirm: t('admin.reports.are_you_sure') },
                      name: :delete,
                      type: :submit
@@ -38,6 +38,7 @@
       - if @ip_blocks.empty?
         = nothing_here 'nothing-here--under-tabs'
       - else
-        = render partial: 'ip_block', collection: @ip_blocks, locals: { f: f }
+        %ul.admin-list.admin-list--selectable.admin-list--without-actions{ role: 'list' }
+          = render partial: 'ip_block', collection: @ip_blocks, locals: { f: f }
 
 = paginate @ip_blocks

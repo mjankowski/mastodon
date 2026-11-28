@@ -1,35 +1,41 @@
-.batch-table__row
-  %label.batch-table__row__select.batch-table__row__select--aligned.batch-checkbox
+%li.admin-list__item
+  %label.admin-list__selection.batch-checkbox
     = f.check_box :custom_emoji_ids, { multiple: true, include_hidden: false }, custom_emoji.id
-  .batch-table__row__content.batch-table__row__content--with-image
-    .batch-table__row__content__image
-      = custom_emoji_tag(custom_emoji)
+    .sr-only= custom_emoji.shortcode
 
-    .batch-table__row__content__text
-      %samp :#{custom_emoji.shortcode}:
+  .admin-list__content
+    .admin-list__title
+      %samp= custom_emoji.shortcode
 
+    .admin-list__body
       - if custom_emoji.local?
-        %span.information-badge= custom_emoji.category&.name || t('admin.custom_emojis.uncategorized')
+        .admin-list__supporting-text= t('admin.accounts.location.local')
 
-    .batch-table__row__content__extra
-      - if custom_emoji.local?
-        = t('admin.accounts.location.local')
-      - else
-        = custom_emoji.domain
+      %dl
+        - if custom_emoji.local?
+          %dt= t('admin.custom_emojis.category')
+          %dd= custom_emoji.category&.name || t('admin.custom_emojis.uncategorized')
 
-        - if custom_emoji.local_counterpart.present?
-          &bull;
-          = t('admin.accounts.location.local')
-
-      %br/
-
-      - if custom_emoji.disabled?
-        = t('admin.custom_emojis.disabled')
-      - else
-        = t('admin.custom_emojis.enabled')
-      - if custom_emoji.local?
-        &bull;
-        - if custom_emoji.visible_in_picker?
-          = t('admin.custom_emojis.listed')
+          %dt= t('admin.custom_emojis.listing')
+          %dd
+            - if custom_emoji.visible_in_picker?
+              = t('admin.custom_emojis.listed')
+            - else
+              = t('admin.custom_emojis.unlisted')
         - else
-          = t('admin.custom_emojis.unlisted')
+          %dt= t('admin.custom_emojis.by_domain')
+          %dd
+            = custom_emoji.domain
+
+            - if custom_emoji.local_counterpart.present?
+              ·
+              = t('admin.accounts.location.local')
+
+  .admin-list__badges
+    - if custom_emoji.disabled?
+      %span.information-badge.reject= t('admin.custom_emojis.disabled')
+    - else
+      %span.information-badge.accept= t('admin.custom_emojis.enabled')
+
+  .admin-list__actions
+    = custom_emoji_tag(custom_emoji)
