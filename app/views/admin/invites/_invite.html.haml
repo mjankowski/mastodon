@@ -1,32 +1,43 @@
-%tr{ id: dom_id(invite) }
-  %td
+%li.admin-list__item{ id: dom_id(invite) }
+  .admin-list__content
+    .admin-list__title
+      = link_to invite.code, public_invite_url(invite_code: invite.code)
+
+    .admin-list__body
+      %dl
+        %dt= t('admin.accounts.username')
+        %dd
+          = link_to invite.user.account.username, admin_account_path(invite.user.account)
+
+        %dt= t('invites.table.uses')
+        %dd
+          = invite.uses
+          = " / #{invite.max_uses}" unless invite.max_uses.nil?
+
+        %dt= t('invites.table.expires_at')
+        %dd
+          - if invite.expired?
+            = t('invites.expired')
+          - elsif invite.expires_at.nil?
+            = t('invites.never_expires')
+          - else
+            %time.formatted{ datetime: invite.expires_at.iso8601, title: l(invite.expires_at) }
+              = l invite.expires_at
+
+        - if !invite.expired? && !invite.valid_for_use?
+          %dt= t('invites.table.status')
+          %dd= t('invites.invalid')
+
+  .admin-list__badges
+    - if invite.autofollow?
+      %span.information-badge= t('invites.autofollow')
+
+  .admin-list__actions
+    - if invite.valid_for_use? && policy(invite).destroy?
+      = link_to t('invites.delete'), admin_invite_path(invite), class: 'button button-secondary button--destructive', method: :delete
+
+  .admin-list__footer
     .input-copy
       .input-copy__wrapper
         = copyable_input value: public_invite_url(invite_code: invite.code)
       %button.button{ type: :button }= t('generic.copy')
-
-  %td
-    .name-tag
-      = image_tag invite.user.account.avatar.url(:original), alt: '', width: 16, height: 16, class: 'avatar'
-      %span.username= invite.user.account.username
-
-  %td
-    = material_symbol 'person'
-    = invite.uses
-    = " / #{invite.max_uses}" unless invite.max_uses.nil?
-
-  - if invite.valid_for_use?
-    %td
-      - if invite.expires_at.nil?
-        ∞
-      - else
-        %time.formatted{ datetime: invite.expires_at.iso8601, title: l(invite.expires_at) }
-          = l invite.expires_at
-    %td
-      = table_link_to 'close', t('invites.delete'), admin_invite_path(invite), method: :delete if policy(invite).destroy?
-  - elsif invite.expired?
-    %td{ colspan: 2 }
-      = t('invites.expired')
-  - else
-    %td{ colspan: 2 }
-      = t('invites.invalid')

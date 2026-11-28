@@ -10,7 +10,7 @@ RSpec.describe 'Admin Invites' do
 
     before { sign_in user }
 
-    it 'allows invite listing and creation' do
+    it 'allows invite listing' do
       visit admin_invites_path
 
       expect(page)
@@ -19,13 +19,6 @@ RSpec.describe 'Admin Invites' do
         expect(find('input').value)
           .to include(invite.code)
       end
-
-      select I18n.t('invites.max_uses', count: 10), from: max_use_field
-
-      expect { generate_invite }
-        .to change(Invite, :count).by(1)
-      expect(user.invites.last)
-        .to have_attributes(max_uses: 10)
     end
 
     it 'allows invite expiration' do

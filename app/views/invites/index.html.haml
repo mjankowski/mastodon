@@ -9,13 +9,5 @@
 
   %hr.spacer/
 
-.simple_form
-  %table.table.table--invites
-    %thead
-      %tr
-        %th
-        %th= t('invites.table.uses')
-        %th= t('invites.table.expires_at')
-        %th
-    %tbody
-      = render @invites
+%ul.admin-list.simple_form
+  = render @invites

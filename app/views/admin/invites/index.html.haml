@@ -11,25 +11,8 @@
 
 %hr.spacer/
 
-- if policy(:invite).create?
-  %p= t('invites.prompt')
-
-  = simple_form_for [:admin, @invite] do |form|
-    = render partial: 'invites/form', object: form
-
-  %hr.spacer/
-
-.table-wrapper.simple_form
-  %table.table.table--invites
-    %thead
-      %tr
-        %th
-        %th
-        %th= t('invites.table.uses')
-        %th= t('invites.table.expires_at')
-        %th
-    %tbody
-      = render @invites
+%ul.admin-list.simple_form
+  = render @invites
 
 = paginate @invites
 

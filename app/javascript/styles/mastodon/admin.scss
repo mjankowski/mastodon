@@ -1345,6 +1345,16 @@ a.name-tag,
     }
   }
 
+  &__footer {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 0 8px 16px;
+
+    .input-copy__wrapper {
+      min-width: 0;
+    }
+  }
+
   &__action-group {
     display: flex;
     flex-wrap: wrap;
