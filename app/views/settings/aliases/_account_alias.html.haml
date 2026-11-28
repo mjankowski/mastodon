@@ -1,0 +1,11 @@
+%li.admin-list__item{ id: dom_id(account_alias) }
+  .admin-list__content
+    .admin-list__title
+      = account_alias.pretty_acct
+
+    .admin-list__body
+      .admin-list__supporting-text
+        = account_alias.uri
+
+  .admin-list__actions
+    = link_to t('aliases.remove'), settings_alias_path(account_alias), class: 'button button-secondary button--destructive', method: :delete
