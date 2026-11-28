@@ -1201,7 +1201,8 @@ a.name-tag,
   &__content {
     grid-area: content;
 
-    &--with-avatar {
+    &--with-avatar,
+    &--with-icon {
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -1232,6 +1233,22 @@ a.name-tag,
     width: 40px;
     height: 40px;
     border-radius: var(--avatar-border-radius);
+
+    @media screen and (max-width: $no-columns-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex: 0 0 auto;
+    padding: 8px;
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      margin: 0;
+    }
 
     @media screen and (max-width: $no-columns-breakpoint) {
       display: none;
