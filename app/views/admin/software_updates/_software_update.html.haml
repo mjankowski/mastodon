@@ -1,15 +1,25 @@
-%tr{ id: dom_id(software_update) }
-  %td= software_update.version
-  %td= t("admin.software_updates.types.#{software_update.type}")
-  %td
+%li.admin-list__item{ id: dom_id(software_update) }
+  .admin-list__content
+    .admin-list__title
+      = software_update.version
+
+    .admin-list__body
+      %dl
+        %dt= t('admin.software_updates.type')
+        %dd= t("admin.software_updates.types.#{software_update.type}")
+
+        - if software_update.end_of_support.present?
+          %dt= t('admin.software_updates.support')
+          %dd
+            - if software_update.unsupported?
+              = t('admin.software_updates.unsupported_since', date: software_update.end_of_support)
+            - else
+              = t('admin.software_updates.supported_until', date: software_update.end_of_support)
+
+  .admin-list__badges
     - if software_update.urgent?
-      .critical= t('admin.software_updates.critical_update')
-    - if software_update.end_of_support.present?
-      - if software_update.unsupported?
-        .unsupported= t('admin.software_updates.unsupported_since', date: software_update.end_of_support)
-      - else
-        %div= t('admin.software_updates.supported_until', date: software_update.end_of_support)
-  %td.release-notes
-    = table_link_to 'link',
-                    t('admin.software_updates.release_notes'),
-                    software_update.release_notes
+      %span.information-badge.reject= t('admin.software_updates.critical_update')
+
+  .admin-list__actions
+    - if software_update.release_notes.present?
+      = link_to t('admin.software_updates.release_notes'), software_update.release_notes, class: 'button button-secondary'

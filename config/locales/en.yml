@@ -1326,6 +1326,7 @@ en:
       documentation_link: Learn more
       nearing_eol: Support for the branch you are currently running will stop on %{date}, please consider updating.
       release_notes: Release notes
+      support: Support
       supported_until: Support ends on %{date}
       title: Available updates
       type: Type
