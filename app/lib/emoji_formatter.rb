@@ -90,7 +90,7 @@ class EmojiFormatter
   end
 
   def image_data_attributes(original_url, static_url)
-    { original: original_url, static: static_url } unless animate?
+    { animate_on_hover: true, original: original_url, static: static_url } unless animate?
   end
 
   def image_class_names
