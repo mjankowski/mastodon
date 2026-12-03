@@ -346,11 +346,11 @@ on('keydown', '.sidebar__toggle__icon', (e) => {
   }
 });
 
-on('mouseover', 'img.custom-emoji', ({ target }) => {
+on('mouseover', 'img[data-animate-on-hover]', ({ target }) => {
   if (target instanceof HTMLImageElement && target.dataset.original)
     target.src = target.dataset.original;
 });
-on('mouseout', 'img.custom-emoji', ({ target }) => {
+on('mouseout', 'img[data-animate-on-hover]', ({ target }) => {
   if (target instanceof HTMLImageElement && target.dataset.static)
     target.src = target.dataset.static;
 });
