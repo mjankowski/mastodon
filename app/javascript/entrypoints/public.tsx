@@ -570,7 +570,7 @@ const MAX_RULE_HINT_LENGTH = 100;
 
 function truncateRuleHints() {
   const ruleListItems =
-    document.querySelectorAll<HTMLLIElement>('.rules-list li');
+    document.querySelectorAll<HTMLLIElement>('[data-rule-item]');
   if (!ruleListItems.length) return;
 
   ruleListItems.forEach((item) => {
@@ -579,13 +579,11 @@ function truncateRuleHints() {
 }
 
 function toggleRuleHint(listItem: HTMLLIElement, isInitialSetup?: boolean) {
-  const hint = listItem.querySelector<HTMLSpanElement>(
-    '.rules-list__hint-text',
-  );
+  const hint = listItem.querySelector<HTMLSpanElement>('[data-rule-hint]');
   if (!hint) return;
 
   const hintText = hint.innerHTML;
-  const hintToggleButton = listItem.querySelector('button');
+  const hintToggleButton = listItem.querySelector('[data-rule-hint-toggle]');
 
   if (hintText.length > MAX_RULE_HINT_LENGTH) {
     // Store full hint in a data attribute, then truncate it with an '…'
@@ -610,12 +608,12 @@ function toggleRuleHint(listItem: HTMLLIElement, isInitialSetup?: boolean) {
   }
 }
 
-on('click', '.rules-list button', ({ target }) => {
+on('click', '[data-rule-hint-toggle]', ({ target }) => {
   if (!(target instanceof HTMLElement)) {
     return;
   }
 
-  const listItem = target.closest('li');
+  const listItem = target.closest<HTMLLIElement>('li[data-rule-item]');
 
   if (listItem) {
     toggleRuleHint(listItem);
