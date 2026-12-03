@@ -4,7 +4,7 @@
 - content_for :header_tags do
   = render partial: 'shared/og', locals: { description: description_for_sign_up(@invite) }
 
-= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { novalidate: false }) do |f|
+= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { novalidate: false, data: { registration_form: true } }) do |f|
   = render 'auth/shared/progress', stage: 'details'
 
   %h1.title= t('auth.sign_up.title', domain: site_hostname)
@@ -42,12 +42,12 @@
     = f.input :confirm_password,
               as: :string,
               hint: false,
-              input_html: { 'aria-label': t('simple_form.labels.defaults.honeypot', label: t('simple_form.labels.defaults.password')), autocomplete: 'off' },
+              input_html: { 'aria-label': t('simple_form.labels.defaults.honeypot', label: t('simple_form.labels.defaults.password')), autocomplete: 'off', data: { honeypot: true } },
               placeholder: t('simple_form.labels.defaults.honeypot', label: t('simple_form.labels.defaults.password')),
               required: false
     = f.input :website,
               as: :url,
-              input_html: { 'aria-label': t('simple_form.labels.defaults.honeypot', label: 'Website'), autocomplete: 'off' },
+              input_html: { 'aria-label': t('simple_form.labels.defaults.honeypot', label: 'Website'), autocomplete: 'off', data: { honeypot: true } },
               label: t('simple_form.labels.defaults.honeypot', label: 'Website'),
               required: false,
               wrapper: :with_label

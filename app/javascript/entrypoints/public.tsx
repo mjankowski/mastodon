@@ -553,20 +553,15 @@ on(
   },
 );
 
-// Empty the honeypot fields in JS in case something like an extension
-// automatically filled them.
-on('submit', '#registration_new_user,#new_user', () => {
-  [
-    'user_website',
-    'user_confirm_password',
-    'registration_user_website',
-    'registration_user_confirm_password',
-  ].forEach((id) => {
-    const field = document.querySelector<HTMLInputElement>(`input#${id}`);
-    if (field) {
+// Empty honeypot fields in case filled (extensions, etc)
+on('submit', '[data-registration-form]', ({ target }) => {
+  if (!(target instanceof HTMLFormElement)) return;
+
+  target
+    .querySelectorAll<HTMLInputElement>('input[data-honeypot]')
+    .forEach((field) => {
       field.value = '';
-    }
-  });
+    });
 });
 
 // Truncate long rule hints
