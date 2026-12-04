@@ -221,7 +221,7 @@ async function loaded() {
 
   on(
     'input',
-    'input#user_account_attributes_username',
+    'input[data-check-username]',
     throttle(
       ({ target }) => {
         if (!(target instanceof HTMLInputElement)) return;
