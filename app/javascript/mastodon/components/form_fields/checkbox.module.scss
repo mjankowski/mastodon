@@ -1,22 +1,14 @@
+@use '@/styles/mastodon/mixins';
+
 .checkbox {
-  --size: 16px;
+  @include mixins.checkable-control-base;
+
   --border-width: 1px;
 
-  appearance: none;
-  box-sizing: border-box;
-  position: relative;
-  display: inline-flex;
-  margin: 0;
-  margin-block-start: var(--space-half); // For vertical alignment next to label
-  width: var(--size);
-  height: var(--size);
-  vertical-align: top;
   border-radius: calc(var(--size) / 4);
   border: var(--border-width) solid var(--color-border-input);
-  background-color: var(--color-bg-primary);
   transition: 0.15s ease-out;
   transition-property: background-color, border-color;
-  cursor: pointer;
 
   /* Increase clickable area, prevents misclicks and covers gap between control and label */
   &::after {
