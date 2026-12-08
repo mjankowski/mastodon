@@ -116,10 +116,6 @@ RSpec.configure do |config|
     example.run
   end
 
-  config.before :each, type: :cli do
-    stub_reset_connection_pools
-  end
-
   config.before do |example|
     allow(Resolv::DNS).to receive(:open).and_raise('Real DNS queries are disabled, stub Resolv::DNS as needed') unless example.metadata[:type] == :system
   end
@@ -172,11 +168,4 @@ end
 
 def attachment_fixture(name)
   file_fixture(name).open
-end
-
-def stub_reset_connection_pools
-  # TODO: Is there a better way to correctly run specs without stubbing this?
-  # (Avoids reset_connection_pools! in test env)
-  allow(ActiveRecord::Base).to receive(:establish_connection)
-  allow(RedisConnection).to receive(:establish_pool)
 end

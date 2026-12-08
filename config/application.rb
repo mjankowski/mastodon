@@ -79,6 +79,7 @@ module Mastodon
     # config.autoload_paths += Dir[Rails.root.join('app', 'api', '*')]
 
     config.active_job.queue_adapter = :sidekiq
+    config.x.cli_execution_strategy = :threaded
 
     config.action_mailer.deliver_later_queue_name = 'mailers'
     config.action_mailer.preview_paths << Rails.root.join('spec', 'mailers', 'previews')

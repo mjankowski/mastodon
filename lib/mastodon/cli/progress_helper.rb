@@ -10,6 +10,7 @@ Paperclip.options[:log]      = false
 Chewy.logger                 = dev_null
 
 require 'ruby-progressbar/outputs/null'
+require_relative 'execution_strategy'
 
 module Mastodon::CLI
   module ProgressHelper
@@ -24,19 +25,25 @@ module Mastodon::CLI
       )
     end
 
-    def parallelize_with_progress(scope)
+    def parallelize_with_progress(scope, &block)
       fail_with_message 'Cannot run with this concurrency setting, must be at least 1' if options[:concurrency] < 1
 
-      reset_connection_pools!
+      with_execution_strategy do |execution|
+        execution.prepare!
+        process_scope_with_progress(scope, execution, &block)
+      end
+    end
 
+    private
+
+    def process_scope_with_progress(scope, execution)
       progress  = create_progress_bar(scope.count)
-      pool      = Concurrent::FixedThreadPool.new(options[:concurrency])
       total     = Concurrent::AtomicFixnum.new(0)
       aggregate = Concurrent::AtomicFixnum.new(0)
 
       scope.reorder(nil).find_in_batches do |items|
         futures = items.map do |item|
-          Concurrent::Future.execute(executor: pool) do
+          Concurrent::Future.execute(executor: execution.executor) do
             if !progress.total.nil? && progress.progress + 1 > progress.total
               # The number of items has changed between start and now,
               # since there is no good way to predict the final count from
@@ -48,11 +55,8 @@ module Mastodon::CLI
             progress.log("Processing #{item.id}") if options[:verbose]
 
             Chewy.strategy(:mastodon) do
-              result = ActiveRecord::Base.connection_pool.with_connection do
+              result = execution.with_connection do
                 yield(item)
-              ensure
-                RedisConnection.pool.checkin if Thread.current[:redis]
-                Thread.current[:redis] = nil
               end
 
               aggregate.increment(result) if result.is_a?(Integer)
@@ -68,12 +72,17 @@ module Mastodon::CLI
         futures.map(&:value)
       end
 
-      progress.stop
-
       [total.value, aggregate.value]
+    ensure
+      progress&.stop
     end
 
-    private
+    def with_execution_strategy
+      execution = ExecutionStrategy.build(Rails.configuration.x.cli_execution_strategy, concurrency: options[:concurrency])
+      yield execution
+    ensure
+      execution&.shutdown
+    end
 
     def progress_output_options
       Rails.env.test? ? { output: ProgressBar::Outputs::Null } : {}

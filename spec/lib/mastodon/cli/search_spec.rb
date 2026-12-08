@@ -10,6 +10,11 @@ RSpec.describe Mastodon::CLI::Search do
   let(:arguments) { [] }
   let(:options) { {} }
 
+  before do
+    allow(ActiveRecord::Base).to receive(:establish_connection)
+    allow(RedisConnection).to receive(:establish_pool)
+  end
+
   it_behaves_like 'CLI Command'
 
   describe '#deploy' do

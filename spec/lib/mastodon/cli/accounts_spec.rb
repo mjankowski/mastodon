@@ -12,24 +12,6 @@ RSpec.describe Mastodon::CLI::Accounts do
 
   it_behaves_like 'CLI Command'
 
-  # `parallelize_with_progress` cannot run in transactions, so instead,
-  # stub it with an alternative implementation that runs sequentially
-  # and can run in transactions.
-  def stub_parallelize_with_progress!
-    allow(cli).to receive(:parallelize_with_progress) do |scope, &block|
-      aggregate = 0
-      total = 0
-
-      scope.reorder(nil).find_each do |record|
-        value = block.call(record)
-        aggregate += value if value.is_a?(Integer)
-        total += 1
-      end
-
-      [total, aggregate]
-    end
-  end
-
   describe '#create' do
     let(:action) { :create }
     let(:username) { 'tootctl_username' }
@@ -636,7 +618,6 @@ RSpec.describe Mastodon::CLI::Accounts do
 
       before do
         allow(FollowService).to receive(:new).and_return(follow_service)
-        stub_parallelize_with_progress!
       end
 
       it 'displays a successful message and makes all local accounts follow the target account' do
@@ -673,7 +654,6 @@ RSpec.describe Mastodon::CLI::Accounts do
         accounts = [follower_chris, follower_rambo, follower_ana]
         accounts.each { |account| account.follow!(target_account) }
         allow(UnfollowService).to receive(:new).and_return(unfollow_service)
-        stub_parallelize_with_progress!
       end
 
       it 'displays a successful message and makes all local accounts unfollow the target account' do
@@ -733,8 +713,6 @@ RSpec.describe Mastodon::CLI::Accounts do
       let(:scope) { Account.remote }
 
       before do
-        stub_parallelize_with_progress!
-
         stub_request(:get, remote_com_avatar_url)
           .to_return request_fixture('avatar.txt')
         stub_request(:get, remote_com_header_url)
@@ -902,8 +880,6 @@ RSpec.describe Mastodon::CLI::Accounts do
       let(:account_example_net) { Fabricate(:account, domain: 'example.net', avatar_remote_url: net_avatar_url, header_remote_url: net_header_url) }
 
       before do
-        stub_parallelize_with_progress!
-
         stub_request(:get, com_a_avatar_url)
           .to_return request_fixture('avatar.txt')
         stub_request(:get, com_a_header_url)
@@ -1044,7 +1020,6 @@ RSpec.describe Mastodon::CLI::Accounts do
 
     context 'when no domain is specified' do
       before do
-        stub_parallelize_with_progress!
         stub_request(:head, 'https://example.org/users/bob').to_return(status: 404)
         stub_request(:head, 'https://example.net/users/gon').to_return(status: 410)
         stub_request(:head, 'https://example.net/users/tales').to_return(status: 200)
@@ -1074,7 +1049,6 @@ RSpec.describe Mastodon::CLI::Accounts do
       let(:arguments) { ['example.net'] }
 
       before do
-        stub_parallelize_with_progress!
         stub_request(:head, 'https://example.net/users/gon').to_return(status: 410)
         stub_request(:head, 'https://example.net/users/tales').to_return(status: 404)
       end
@@ -1094,7 +1068,6 @@ RSpec.describe Mastodon::CLI::Accounts do
     context 'when a domain is unavailable' do
       shared_examples 'an unavailable domain' do
         before do
-          stub_parallelize_with_progress!
           stub_request(:head, 'https://example.org/users/bob').to_return(status: 200)
           stub_request(:head, 'https://example.net/users/gon').to_return(status: 200)
         end
@@ -1251,7 +1224,6 @@ RSpec.describe Mastodon::CLI::Accounts do
       Fabricate :report, target_account: account_targeted_report
       Fabricate :follow_request, account: account_with_follow_request
       Fabricate :follow_request, target_account: account_targeted_follow_request
-      stub_parallelize_with_progress!
     end
 
     it 'displays a successful message and handles accounts correctly' do
