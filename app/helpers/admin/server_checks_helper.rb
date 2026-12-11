@@ -63,7 +63,7 @@ module Admin::ServerChecksHelper
       method = :delete
     end
 
-    link_to label, admin_ignored_server_check_path(key: check.key), method:, class: %w(button button-secondary)
+    link_to label, admin_server_check_ignore_path(check.key), method:, class: %w(button button-secondary)
   end
 
   def admin_server_check_icon(category)
