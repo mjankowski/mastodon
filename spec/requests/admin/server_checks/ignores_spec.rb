@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Admin Ignored Server Checks' do
+RSpec.describe 'Admin Server Check Ignores' do
   before do
     Admin::ServerCheck.destroy_all
   end
@@ -13,17 +13,17 @@ RSpec.describe 'Admin Ignored Server Checks' do
 
     before { sign_in Fabricate(:user, role: user_role) }
 
-    describe 'POST /admin/ignored_server_checks/:key' do
+    describe 'POST /admin/server_checks/:server_check_key/ignore' do
       it 'returns http forbidden' do
-        post admin_ignored_server_check_path(key: check.key)
+        post admin_server_check_ignore_path(check.key)
 
         expect(response).to have_http_status(403)
       end
     end
 
-    describe 'DELETE /admin/ignored_server_checks/:key' do
+    describe 'DELETE /admin/server_checks/:server_check_key/ignore' do
       it 'returns http forbidden' do
-        delete admin_ignored_server_check_path(key: check.key)
+        delete admin_server_check_ignore_path(check.key)
 
         expect(response).to have_http_status(403)
       end
@@ -38,20 +38,20 @@ RSpec.describe 'Admin Ignored Server Checks' do
 
     before { sign_in user }
 
-    describe 'POST /admin/ignored_server_checks/:key' do
+    describe 'POST /admin/server_checks/:server_check_key/ignore' do
       let(:check) { Fabricate('Admin::ServerCheck', key: 'rules', ignored: false) }
 
       it 'marks a check as ignored' do
-        expect { post admin_ignored_server_check_path(key: check.key) }
+        expect { post admin_server_check_ignore_path(check.key) }
           .to(change { check.reload.ignored? })
       end
     end
 
-    describe 'DELETE /admin/ignored_server_checks/:key' do
+    describe 'DELETE /admin/server_checks/:server_check_key/ignore' do
       let(:check) { Fabricate('Admin::ServerCheck', key: 'rules', ignored: true) }
 
       it 'marks a check as not ignored' do
-        expect { delete admin_ignored_server_check_path(key: check.key) }
+        expect { delete admin_server_check_ignore_path(check.key) }
           .to(change { check.reload.ignored? })
       end
     end

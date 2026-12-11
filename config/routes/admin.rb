@@ -3,10 +3,11 @@
 namespace :admin do
   get '/dashboard', to: 'dashboard#index'
 
-  resources :server_checks, only: [:index]
+  resources :server_checks, only: [:index], param: :key do
+    resource :ignore, only: [:create, :destroy], module: :server_checks
+  end
+
   get '/server_health', to: redirect('/admin/server_checks')
-  post '/ignored_server_checks/:key', to: 'ignored_server_checks#create', as: 'ignored_server_check'
-  delete '/ignored_server_checks/:key', to: 'ignored_server_checks#destroy'
 
   concern :batch do
     collection { post :batch }
