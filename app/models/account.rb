@@ -167,7 +167,7 @@ class Account < ApplicationRecord
   scope :searchable, -> { without_unapproved.without_suspended.where(moved_to_account_id: nil) }
   scope :discoverable, -> { searchable.without_silenced.where(discoverable: true).joins(:account_stat) }
   scope :by_recent_status, -> { includes(:account_stat).merge(AccountStat.by_recent_status).references(:account_stat) }
-  scope :by_recent_activity, -> { left_joins(:user, :account_stat).order(coalesced_activity_timestamps.desc).order(id: :desc) }
+  scope :by_recent_activity, -> { left_joins(:user, :account_stat).order(activity_column_order.desc).order(id: :desc) }
   scope :by_domain_and_subdomains, ->(domain) { where(domain: Instance.by_domain_and_subdomains(domain).select(:domain)) }
   scope :not_excluded_by_account, ->(account) { where.not(id: account.excluded_from_timeline_account_ids) }
   scope :not_domain_blocked_by_account, ->(account) { where(arel_table[:domain].eq(nil).or(arel_table[:domain].not_in(account.excluded_from_timeline_domains))) }
@@ -492,11 +492,13 @@ class Account < ApplicationRecord
       DeliveryFailureTracker.without_unavailable(urls)
     end
 
-    def coalesced_activity_timestamps
-      Arel.sql(
-        <<~SQL.squish
-          COALESCE(users.current_sign_in_at, account_stats.last_status_at, to_timestamp(0))
-        SQL
+    def activity_column_order
+      arel_table.coalesce(
+        [
+          User.arel_table[:current_sign_in_at],
+          AccountStat.arel_table[:last_status_at],
+          Arel.sql('TO_TIMESTAMP(0)'),
+        ]
       )
     end
 
