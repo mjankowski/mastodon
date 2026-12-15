@@ -14,7 +14,7 @@
 #  updated_at           :datetime         not null
 #
 class TermsOfService < ApplicationRecord
-  scope :published, -> { where.not(published_at: nil).order(Arel.sql('coalesce(effective_date, published_at) DESC')) }
+  scope :published, -> { where.not(published_at: nil).order(ordering_columns.desc) }
   scope :live, -> { published.where('effective_date IS NULL OR effective_date < now()') }
   scope :upcoming, -> { published.reorder(effective_date: :asc).where('effective_date IS NOT NULL AND effective_date > now()') }
   scope :draft, -> { where(published_at: nil).order(id: :desc) }
@@ -26,6 +26,11 @@ class TermsOfService < ApplicationRecord
   validate :effective_date_cannot_be_in_the_past
 
   NOTIFICATION_ACTIVITY_CUTOFF = 1.year.freeze
+  ORDERING_COLUMNS = %i(effective_date published_at).freeze
+
+  def self.ordering_columns
+    arel_table.coalesce(ORDERING_COLUMNS.map { arel_table[it] })
+  end
 
   def self.current
     live.first || upcoming.first # For the case when none of the published terms have become effective yet
