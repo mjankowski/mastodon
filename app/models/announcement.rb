@@ -21,8 +21,8 @@
 class Announcement < ApplicationRecord
   scope :unpublished, -> { where(published: false) }
   scope :published, -> { where(published: true) }
-  scope :chronological, -> { order(coalesced_chronology_timestamps.asc) }
-  scope :reverse_chronological, -> { order(coalesced_chronology_timestamps.desc) }
+  scope :chronological, -> { order(ordering_columns.asc) }
+  scope :reverse_chronological, -> { order(ordering_columns.desc) }
 
   has_many :announcement_mutes, dependent: :destroy
   has_many :announcement_reactions, dependent: :destroy
@@ -33,14 +33,10 @@ class Announcement < ApplicationRecord
 
   before_validation :set_published, on: :create
 
-  class << self
-    def coalesced_chronology_timestamps
-      Arel.sql(
-        <<~SQL.squish
-          COALESCE(announcements.starts_at, announcements.scheduled_at, announcements.published_at, announcements.created_at)
-        SQL
-      )
-    end
+  ORDERING_COLUMNS = %i(starts_at scheduled_at published_at created_at).freeze
+
+  def self.ordering_columns
+    arel_table.coalesce(ORDERING_COLUMNS.map { arel_table[it] })
   end
 
   def to_log_human_identifier
