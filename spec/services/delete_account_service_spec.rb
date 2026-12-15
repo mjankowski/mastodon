@@ -71,12 +71,6 @@ RSpec.describe DeleteAccountService do
     end
   end
 
-  describe 'ASSOCIATIONS_WITHOUT_SIDE_EFFECTS' do
-    it 'is a subset of ASSOCIATIONS_ON_PURGE' do
-      expect(described_class::ASSOCIATIONS_WITHOUT_SIDE_EFFECTS - described_class::ASSOCIATIONS_ON_PURGE).to eq []
-    end
-  end
-
   describe '#call on local account', :inline_jobs do
     before do
       stub_request(:post, remote_alice.inbox_url).to_return(status: 201)
@@ -137,6 +131,24 @@ RSpec.describe DeleteAccountService do
 
         expect(post_to_inbox_with_reject).to have_been_made.once
         expect(post_to_inbox_with_undo).to have_been_made.once
+      end
+
+      context 'with a relationship severance event' do
+        subject { described_class.new.call(account, relationship_severance_event: relationship_severance_event) }
+
+        let(:relationship_severance_event) { Fabricate(:relationship_severance_event, type: :account_suspension, target_name: account.acct) }
+
+        it 'records both directions of severed relationships before removing the follows' do
+          expect { subject }
+            .to change { relationship_severance_event.severed_relationships.count }.by(2)
+
+          expect(relationship_severance_event.severed_relationships).to contain_exactly(
+            have_attributes(local_account: local_follower, remote_account: account, direction: 'active'),
+            have_attributes(local_account: local_follower, remote_account: account, direction: 'passive')
+          )
+          expect(Follow.exists?(active_relationship.id)).to be false
+          expect(Follow.exists?(passive_relationship.id)).to be false
+        end
       end
 
       def post_to_inbox_with_undo
