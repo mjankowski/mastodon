@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="<%= palette[:base] %>" />
+      <stop offset=".55" stop-color="<%= palette[:shadow] %>" />
+      <stop offset="1" stop-color="<%= palette[:base] %>" />
+    </linearGradient>
+    <linearGradient id="text" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1100" y2="700">
+      <stop stop-color="<%= palette[:highlight] %>" stop-opacity=".65" />
+      <stop offset=".35" stop-color="<%= palette[:primary] %>" stop-opacity=".38" />
+      <stop offset=".7" stop-color="<%= palette[:secondary] %>" stop-opacity=".3" />
+      <stop offset="1" stop-color="<%= palette[:highlight] %>" stop-opacity=".6" />
+    </linearGradient>
+    <radialGradient id="primary-glow">
+      <stop stop-color="<%= palette[:primary] %>" stop-opacity=".55" />
+      <stop offset="1" stop-color="<%= palette[:primary] %>" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="secondary-glow">
+      <stop stop-color="<%= palette[:secondary] %>" stop-opacity=".65" />
+      <stop offset="1" stop-color="<%= palette[:secondary] %>" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="highlight-glow">
+      <stop stop-color="<%= palette[:highlight] %>" stop-opacity=".3" />
+      <stop offset="1" stop-color="<%= palette[:highlight] %>" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="<%= palette[:highlight] %>" stop-opacity=".8" />
+      <stop offset=".5" stop-color="<%= palette[:primary] %>" stop-opacity=".1" />
+      <stop offset="1" stop-color="<%= palette[:secondary] %>" stop-opacity=".8" />
+    </linearGradient>
+    <radialGradient id="portrait-shadow">
+      <stop offset=".65" stop-color="<%= palette[:shadow] %>" stop-opacity=".85" />
+      <stop offset="1" stop-color="<%= palette[:shadow] %>" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)" />
+  <ellipse cx="80" cy="40" rx="650" ry="440" fill="url(#primary-glow)" />
+  <ellipse cx="1140" cy="570" rx="680" ry="460" fill="url(#secondary-glow)" />
+  <ellipse cx="950" cy="-60" rx="500" ry="360" fill="url(#highlight-glow)" />
+
+  <g transform="rotate(-16 600 315)" font-family="Silkscreen" font-size="96" fill="url(#text)">
+    <% 10.times do |row| %>
+      <text x="<%= -1100 + (row % 3) * 280 %>" y="<%= -300 + row * 145 %>"><%= "WRAPSTODON #{year} " * 4 %></text>
+    <% end %>
+  </g>
+
+  <circle cx="600" cy="330" r="285" fill="url(#portrait-shadow)" />
+  <circle cx="600" cy="315" r="210" fill="none" stroke="url(#rim)" stroke-width="3" />
+</svg>

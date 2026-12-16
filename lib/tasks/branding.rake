@@ -1,6 +1,15 @@
 # frozen_string_literal: true
 
 namespace :branding do
+  desc 'Generate archetype OG previews (optional year defaults to the current year)'
+  task :generate_archetype_previews, [:year] => :environment do |_task, args|
+    require Rails.root.join('lib', 'branding', 'archetype_previews')
+
+    Branding::ArchetypePreviews.new(year: args.fetch(:year, Date.current.year)).generate.each do |path|
+      puts path
+    end
+  end
+
   desc 'Generate necessary graphic assets for branding from source SVG files'
   task generate: :environment do
     Rake::Task['branding:generate_app_icons'].invoke
