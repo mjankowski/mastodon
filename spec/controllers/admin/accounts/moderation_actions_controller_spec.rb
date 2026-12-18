@@ -5,10 +5,32 @@ require 'rails_helper'
 RSpec.describe Admin::Accounts::ModerationActionsController do
   render_views
 
-  let(:user) { Fabricate(:admin_user) }
+  before { sign_in Fabricate(:admin_user) }
 
-  before do
-    sign_in user, scope: :user
+  describe 'GET #new' do
+    let(:target_account) { Fabricate(:account) }
+
+    it 'uses top-level parameters to initialize the form' do
+      get :new, params: { account_id: target_account.id, type: 'suspend' }
+
+      expect(response)
+        .to have_http_status(:success)
+      expect(response.body)
+        .to have_select('admin_account_action_type', selected: I18n.t('admin.warning_presets.dropdown.suspend'))
+    end
+
+    context 'with a report' do
+      let(:report) { Fabricate(:report, target_account: target_account) }
+
+      it 'includes the top-level report ID in the form' do
+        get :new, params: { account_id: target_account.id, type: 'suspend', report_id: report.id }
+
+        expect(response)
+          .to have_http_status(:success)
+        expect(response.body)
+          .to have_field('admin_account_action_report_id', type: :hidden, with: report.id.to_s)
+      end
+    end
   end
 
   describe 'POST #preview' do
@@ -18,6 +40,15 @@ RSpec.describe Admin::Accounts::ModerationActionsController do
 
     before do
       post :preview, params: { admin_account_action: { report_id: report.id, type: action }, account_id: account_id }
+    end
+
+    context 'with malformed parameters' do
+      it 'rejects a non-nested scalar action parameter' do
+        post :preview, params: { account_id: Fabricate(:account).id, admin_account_action: 'suspend' }
+
+        expect(response)
+          .to have_http_status(400)
+      end
     end
 
     context 'when the action is "suspend"' do

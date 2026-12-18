@@ -7,14 +7,14 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
   def new
     authorize @target_account, :show?
 
-    @account_action  = Admin::AccountAction.new(type: get_param('type'), report_id: get_param('report_id'), send_email_notification: true, include_statuses: true)
+    @account_action  = Admin::AccountAction.new(action_params.slice(:type, :report_id).merge(send_email_notification: true, include_statuses: true))
     @warning_presets = AccountWarningPreset.all
   end
 
   def preview
     authorize @report, :show?
 
-    @moderation_action = action_from_params
+    @moderation_action = action_params[:type]
   end
 
   def create
@@ -23,7 +23,7 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
 
     @account_action = Admin::AccountAction.new(account_action_params)
 
-    case action_from_params
+    case action_params[:type]
     when 'delete', 'mark_as_sensitive'
       Admin::ModerationAction.new(shared_params).save!
     when 'silence', 'suspend', 'none', 'disable', 'sensitive'
@@ -55,35 +55,21 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
   def shared_params
     {
       current_account: current_account,
-      send_email_notification: get_param('send_email_notification'),
-      report_id: get_param('report_id'),
-      text: get_param('text'),
-      type: action_from_params,
-      include_statuses: get_param('include_statuses'),
-      warning_preset_id: get_param('warning_preset_id'),
-      include_rule_violations: get_param('include_rule_violations'),
+      send_email_notification: action_params[:send_email_notification],
+      report_id: action_params[:report_id],
+      text: action_params[:text],
+      type: action_params[:type],
+      include_statuses: action_params[:include_statuses],
+      warning_preset_id: action_params[:warning_preset_id],
+      include_rule_violations: action_params[:include_rule_violations],
     }
   end
 
-  def moderation_params
-    {
-      current_account: current_account,
-      send_email_notification: !@report.spam?,
-      report_id: @report.id,
-      text: get_param('text'),
-      type: action_from_params,
-    }
-  end
-
-  def action_from_params
-    params[:admin_account_action][:type] if params[:admin_account_action].is_a?(ActionController::Parameters) && params[:admin_account_action][:type]
-  end
-
-  def get_param(param)
-    if params['admin_account_action']
-      params['admin_account_action'][param]
+  def action_params
+    if params.key?(:admin_account_action)
+      params.expect(admin_account_action: [:type, :report_id, :send_email_notification, :text, :include_statuses, :warning_preset_id, :include_rule_violations])
     else
-      params[param]
+      params.permit(:type, :report_id)
     end
   end
 
@@ -94,14 +80,10 @@ class Admin::Accounts::ModerationActionsController < Admin::BaseController
   def set_report
     return unless with_report?
 
-    @report = Report.find(report_id)
-  end
-
-  def report_id
-    get_param('report_id')
+    @report = Report.find(action_params[:report_id])
   end
 
   def with_report?
-    report_id.present?
+    action_params[:report_id].present?
   end
 end
