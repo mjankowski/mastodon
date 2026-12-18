@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Generate helper method without routing entry for api/fasp root
+direct(:api_fasp_root) { |options| root_url({ script_name: '/api/fasp' }.merge(options)).chomp('/') }
+
 namespace :api, format: false do
   namespace :fasp do
     namespace :debug do
@@ -23,10 +26,6 @@ namespace :api, format: false do
     namespace :registration do
       resource :completion, only: [:show]
     end
-
-    # Declare empty root route to get a helper method for the
-    # FASP base URL
-    root ''
   end
 end
 
